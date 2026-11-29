@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install an anime companion</title>
+<style>body{font:16px system-ui,sans-serif;max-width:640px;margin:4rem auto;padding:0 1rem;background:#151515;color:#f3f3f3}a{color:#8ddaff}.button{display:inline-block;background:#146e8d;color:#fff;padding:.8rem 1rem;border-radius:.5rem;text-decoration:none}small{color:#bbb}</style>
+<h1 id="title">Opening the pet installer…</h1>
+<p>The ChatGPT desktop app should open its pet install flow. Complete the install, then refresh <strong>Settings → Pets</strong>.</p>
+<p>ChatGPT masaüstü uygulamasında kurulum penceresi açılmalı. Kurulumu tamamladıktan sonra <strong>Ayarlar → Pets</strong> listesini yenile.</p>
+<p><a class="button" id="open" href="#">Open installer / Kurulumu aç</a></p>
+<small>If nothing happens, your app version may not support pet install links. / Hiçbir şey olmuyorsa uygulama sürümün maskot kurulum bağlantılarını desteklemiyor olabilir.</small>
+<script>
+const pets = {
+  roxy: {name: 'Roxy Migurdia', file: 'roxy.png'},
+  sylphiette: {name: 'Sylphiette', file: 'sylphiette.png'},
+  eris: {name: 'Eris Boreas Greyrat', file: 'eris.png'}
+};
+const pet = pets[new URLSearchParams(location.search).get('pet')];
+if (pet) {
+  const imageUrl = `https://raw.githubusercontent.com/yusuft8/sora-chatgpt-pet/main/assets/pets/${pet.file}`;
+  const installUrl = `codex://pets/install?name=${encodeURIComponent(pet.name)}&imageUrl=${encodeURIComponent(imageUrl)}&spriteVersionNumber=2`;
+  document.title = `Install ${pet.name}`;
+  document.getElementById('title').textContent = `Install ${pet.name}`;
+  document.getElementById('open').href = installUrl;
+  location.href = installUrl;
+} else {
+  document.getElementById('title').textContent = 'Choose a pet first / Önce bir maskot seç';
+  document.getElementById('open').href = './';
+  document.getElementById('open').textContent = 'Choose a pet / Maskot seç';
+}
+</script>
+</html>

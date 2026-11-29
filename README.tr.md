@@ -1,0 +1,49 @@
+<p align="right"><strong>Dil:</strong> <a href="README.md">English</a> · Türkçe</p>
+
+<h1 align="center">ChatGPT Anime Mascot</h1>
+
+<p align="center">ChatGPT için animasyonlu anime maskotları, kurulum bağlantıları, önizlemeler ve yeniden kullanılabilir kare dosyaları.</p>
+
+<p align="center"><a href="#maskot-seç">Maskot seç</a> · <a href="#kurulum">Kurulum</a> · <a href="#animasyonlar-ve-dosyalar">Animasyonlar ve dosyalar</a></p>
+
+> **Bağımsız hayran projesi.** Özel maskotların ve masaüstü kurulumunun kullanılabilirliği ChatGPT hesabına, çalışma alanına ve uygulama sürümüne bağlıdır.
+
+## Maskot seç
+
+| Karakter | ChatGPT web | Masaüstü uygulaması | Önizleme |
+| --- | --- | --- | --- |
+| **Sora** — özgün bir anime maskotu | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0b3f4d3d248191aca0f70595256825) | Yalnızca web | — |
+| **Roxy Migurdia** — *Mushoku Tensei* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0bfdd2fd308191bb8afdf05bb463c8) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=roxy) | [Taşıma GIF'i](assets/carry/gif/roxy.gif) |
+| **Sylphiette** — *Mushoku Tensei* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0bfdd6eacc819191b1cef81df7b853) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=sylphiette) | [Taşıma GIF'i](assets/carry/gif/sylphiette.gif) |
+| **Eris Boreas Greyrat** — *Mushoku Tensei* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0bfdd9a5c0819188c12282a8b6f6f6) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=eris) | [Taşıma GIF'i](assets/carry/gif/eris.gif) |
+
+## Kurulum
+
+### ChatGPT masaüstü uygulaması
+
+1. Yukarıdan istediğin karakterin **Kurulumu aç** bağlantısına tıkla.
+2. Tarayıcı ChatGPT uygulamasını açmayı sorarsa izin ver. Hiçbir şey olmazsa kurulum sayfasındaki **Open installer / Kurulumu aç** düğmesini kullan.
+3. Uygulamadaki kurulumu tamamla. **Ayarlar → Pets** listesini yenile ve karakteri seç.
+4. Yüzen maskotu göstermek için `/pet` yaz veya uygulamadaki **Maskotu göster** komutunu kullan.
+
+Masaüstü bağlantıları ChatGPT'nin [`codex://pets/install` derin bağlantısını](https://learn.chatgpt.com/docs/app/commands) kullanır. Kurulum akışı bazı uygulama sürümlerinde bulunmayabilir. **Özel maskotlar yükleniyor…** yazısı ekranda takılı kalıyorsa kurulumun tamamlandığını doğrulayamayız; uygulama sürümünü belirterek [sorun bildirebilirsin](https://github.com/yusuft8/sora-chatgpt-pet/issues). PNG kare dosyaları aşağıdadır.
+
+### ChatGPT web
+
+Yukarıdan **Web'e ekle** bağlantısını açıp paylaşılan maskotu koleksiyonuna ekle. Web maskotu ile masaüstündeki yüzen maskot ayrıdır; web'e eklemek maskotu bilgisayarına kurmaz. Güncel kontroller ve kullanılabilirlik için [resmî Pets kılavuzuna](https://learn.chatgpt.com/docs/pets) bakabilirsin.
+
+## Animasyonlar ve dosyalar
+
+İndirilebilir her kare dosyası, v2 düzeninde hazırlanmış saydam bir **1536 × 2288 PNG** dosyasıdır. **73 kare** içerir: dokuz animasyon durumu ve on altı bakış yönü.
+
+| Karakter | Kare dosyası | Taşıma önizlemesi | Kaynak pozlar |
+| --- | --- | --- | --- |
+| Roxy | [PNG indir](assets/pets/roxy.png) | [GIF'i gör](assets/carry/gif/roxy.gif) | [PNG](assets/carry/source/roxy.png) |
+| Sylphiette | [PNG indir](assets/pets/sylphiette.png) | [GIF'i gör](assets/carry/gif/sylphiette.gif) | [PNG](assets/carry/source/sylphiette.png) |
+| Eris | [PNG indir](assets/pets/eris.png) | [GIF'i gör](assets/carry/gif/eris.gif) | [PNG](assets/carry/source/eris.png) |
+
+Taşıma GIF'leri bağımsız önizlemelerdir. ChatGPT Pets'te şu anda taşıma veya sürükleme animasyonu durumu bulunmadığından uygulamada maskotu hareket ettirmek bu GIF'leri oynatmaz. Altı pozlu kaynak şeritlerden GIF'leri [`build_carry_gif.py`](build_carry_gif.py) ve Pillow ile yeniden oluşturabilirsin.
+
+## Proje durumu ve hak sahipliği
+
+Bu, OpenAI veya *Mushoku Tensei* yaratıcılarıyla bağlantısı olmayan bağımsız bir hayran projesidir. Hayran çizimlerindeki karakter adları ve tasarım öğeleri ilgili hak sahiplerine aittir. Sora bu koleksiyon için oluşturulmuş özgün bir maskottur.

@@ -1,4 +1,4 @@
-<p align="right"><strong>Dil:</strong> <a href="README.md">English</a> · Türkçe</p>
+**Language / Dil:** [English](https://github.com/yusuft8/sora-chatgpt-pet) · [Türkçe](https://github.com/yusuft8/sora-chatgpt-pet/blob/main/README.tr.md)
 
 <h1 align="center">ChatGPT Anime Mascot</h1>
 

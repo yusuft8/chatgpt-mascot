@@ -1,33 +1,47 @@
-# Sora — Anime Companion for ChatGPT
+# Anime Companions for ChatGPT
 
-Sora is a cheerful anime companion with short navy hair, amber eyes, and a teal cardigan. Her sprite sheet includes nine animated actions and sixteen look directions.
+An unofficial collection of animated ChatGPT companions. It includes Sora and fan-made versions of Roxy Migurdia, Sylphiette, and Eris Boreas Greyrat from *Mushoku Tensei*.
 
-## Install
+## Choose a companion
 
-Open the [Sora sharing link](https://chatgpt.com/s/sharepet_6b0b3f4d3d248191aca0f70595256825) and add her to your ChatGPT pet collection. You can also send the link to ChatGPT and ask, “Add this pet to my collection.”
+| Companion | Add on the web | Desktop install | Sprite sheet | Carry preview |
+| --- | --- | --- | --- | --- |
+| Sora | [Add Sora](https://chatgpt.com/s/sharepet_6b0b3f4d3d248191aca0f70595256825) | — | — | — |
+| Roxy Migurdia | [Add Roxy](https://chatgpt.com/s/sharepet_6b0bfdd2fd308191bb8afdf05bb463c8) | [Install Roxy](codex://pets/install?name=Roxy%20Migurdia&imageUrl=https%3A%2F%2Fraw.githubusercontent.com%2Fyusuft8%2Fsora-chatgpt-pet%2Fmain%2Fassets%2Fpets%2Froxy.png&spriteVersionNumber=2) | [PNG](assets/pets/roxy.png) | [GIF](assets/carry/gif/roxy.gif) |
+| Sylphiette | [Add Sylphiette](https://chatgpt.com/s/sharepet_6b0bfdd6eacc819191b1cef81df7b853) | [Install Sylphiette](codex://pets/install?name=Sylphiette&imageUrl=https%3A%2F%2Fraw.githubusercontent.com%2Fyusuft8%2Fsora-chatgpt-pet%2Fmain%2Fassets%2Fpets%2Fsylphiette.png&spriteVersionNumber=2) | [PNG](assets/pets/sylphiette.png) | [GIF](assets/carry/gif/sylphiette.gif) |
+| Eris Boreas Greyrat | [Add Eris](https://chatgpt.com/s/sharepet_6b0bfdd9a5c0819188c12282a8b6f6f6) | [Install Eris](codex://pets/install?name=Eris%20Boreas%20Greyrat&imageUrl=https%3A%2F%2Fraw.githubusercontent.com%2Fyusuft8%2Fsora-chatgpt-pet%2Fmain%2Fassets%2Fpets%2Feris.png&spriteVersionNumber=2) | [PNG](assets/pets/eris.png) | [GIF](assets/carry/gif/eris.gif) |
 
-After adding Sora, open the profile menu in the ChatGPT desktop app, select **Pets**, and choose **Sora**. Use `/pet` to show the floating companion.
+The **Add on the web** links add a pet to ChatGPT on the web. Web pets do not automatically appear in the desktop app. For the desktop app, click **Desktop install** after the PNG files are published in this repository. Complete the install flow, refresh **Settings > Pets**, select the companion, then enter `/pet` to show it. Desktop install links require a version of the app with the pet install flow enabled. The PNG sprite sheets are also available for download.
 
-Pet availability depends on your ChatGPT account and workspace. The sharing link is public. The shared copy contains Sora’s name, description, and artwork.
+Pet availability depends on your account and workspace. Each PNG is a 1536 × 2288 transparent sprite sheet with 73 frames: nine animation states and sixteen look directions.
 
-## Animations
+## Carry animation previews
 
-Sora has 73 frames, including idle, movement, waving, jumping, failure, waiting, working, review, and look animations. The sharing link installs the complete pet.
+The three GIFs show a playful lift by the clothing at the back of the neck, a brief struggle, and a release. ChatGPT Pets currently has no carry or drag animation state, so these GIFs are standalone previews. Selecting a pet in ChatGPT does not make the GIF play when you move it. The original six-pose strips are in [`assets/carry/source`](assets/carry/source); [`build_carry_gif.py`](build_carry_gif.py) can regenerate the GIFs with Pillow.
+
+This is an unofficial fan project and is not affiliated with OpenAI or the creators of *Mushoku Tensei*. Character names and designs belong to their respective rights holders.
 
 ---
 
-# Sora — ChatGPT için Anime Maskot
+# ChatGPT için Anime Maskotlar
 
-Sora, kısa lacivert saçlı, kehribar gözlü ve turkuaz hırkalı neşeli bir anime maskotudur. Kare dosyasında dokuz animasyon ve on altı bakış yönü bulunur.
+Bu, animasyonlu ChatGPT maskotlarından oluşan bağımsız bir koleksiyondur. Sora ile *Mushoku Tensei* karakterleri Roxy Migurdia, Sylphiette ve Eris Boreas Greyrat'ın hayran çizimleri bulunur.
 
-## Kurulum
+## Maskot seçimi
 
-[Sora paylaşım bağlantısını](https://chatgpt.com/s/sharepet_6b0b3f4d3d248191aca0f70595256825) açıp maskotu ChatGPT koleksiyonuna ekleyin. Bağlantıyı ChatGPT’ye gönderip “Bu maskotu koleksiyonuma ekle” de diyebilirsiniz.
+| Maskot | Web'e ekle | Masaüstüne kur | Kare dosyası | Taşıma önizlemesi |
+| --- | --- | --- | --- | --- |
+| Sora | [Sora'yı ekle](https://chatgpt.com/s/sharepet_6b0b3f4d3d248191aca0f70595256825) | — | — | — |
+| Roxy Migurdia | [Roxy'yi ekle](https://chatgpt.com/s/sharepet_6b0bfdd2fd308191bb8afdf05bb463c8) | [Roxy'yi kur](codex://pets/install?name=Roxy%20Migurdia&imageUrl=https%3A%2F%2Fraw.githubusercontent.com%2Fyusuft8%2Fsora-chatgpt-pet%2Fmain%2Fassets%2Fpets%2Froxy.png&spriteVersionNumber=2) | [PNG](assets/pets/roxy.png) | [GIF](assets/carry/gif/roxy.gif) |
+| Sylphiette | [Sylphiette'i ekle](https://chatgpt.com/s/sharepet_6b0bfdd6eacc819191b1cef81df7b853) | [Sylphiette'i kur](codex://pets/install?name=Sylphiette&imageUrl=https%3A%2F%2Fraw.githubusercontent.com%2Fyusuft8%2Fsora-chatgpt-pet%2Fmain%2Fassets%2Fpets%2Fsylphiette.png&spriteVersionNumber=2) | [PNG](assets/pets/sylphiette.png) | [GIF](assets/carry/gif/sylphiette.gif) |
+| Eris Boreas Greyrat | [Eris'i ekle](https://chatgpt.com/s/sharepet_6b0bfdd9a5c0819188c12282a8b6f6f6) | [Eris'i kur](codex://pets/install?name=Eris%20Boreas%20Greyrat&imageUrl=https%3A%2F%2Fraw.githubusercontent.com%2Fyusuft8%2Fsora-chatgpt-pet%2Fmain%2Fassets%2Fpets%2Feris.png&spriteVersionNumber=2) | [PNG](assets/pets/eris.png) | [GIF](assets/carry/gif/eris.gif) |
 
-Sora’yı ekledikten sonra ChatGPT masaüstü uygulamasının profil menüsünden **Pets** bölümünü açın ve **Sora**’yı seçin. Yüzen maskotu göstermek için `/pet` komutunu kullanın.
+**Web'e ekle** bağlantıları maskotu ChatGPT web koleksiyonuna ekler. Web maskotları masaüstü uygulamasında otomatik görünmez. Masaüstü için PNG dosyaları bu depoda yayımlandıktan sonra **Masaüstüne kur** bağlantısına tıkla. Kurulumu tamamla, **Ayarlar > Pets** listesini yenile, maskotu seç ve `/pet` yazarak göster. Masaüstü kurulum bağlantısı için uygulamanın maskot kurulum akışını desteklemesi gerekir. PNG kare dosyalarını ayrıca indirebilirsin.
 
-Maskot özelliğinin kullanılabilirliği hesabınıza ve çalışma alanınıza bağlıdır. Paylaşım bağlantısı herkese açıktır. Paylaşılan kopya Sora’nın adını, açıklamasını ve çizimlerini içerir.
+Özelliğin kullanılabilirliği hesaba ve çalışma alanına bağlıdır. Her PNG, dokuz animasyon durumu ve on altı bakış yönü içeren 73 karelik, 1536 × 2288 piksel saydam bir dosyadır.
 
-## Animasyonlar
+## Taşıma animasyonu önizlemeleri
 
-Sora’nın bekleme, hareket, el sallama, zıplama, başarısızlık tepkisi, yanıt bekleme, çalışma, gözden geçirme ve bakış animasyonlarından oluşan 73 karesi vardır. Paylaşım bağlantısı maskotun tamamını ekler.
+Üç GIF'te karakter ense arkasındaki kıyafetinden şakacı bir biçimde kaldırılır, kedi gibi kurtulmaya çalışır ve bırakılır. ChatGPT Pets'te şu anda taşıma veya sürükleme animasyon durumu bulunmadığından bu GIF'ler bağımsız önizlemelerdir. Maskotu seçmek, onu taşırken GIF'in oynayacağı anlamına gelmez. Altı karelik kaynak şeritler [`assets/carry/source`](assets/carry/source) klasöründe bulunur; [`build_carry_gif.py`](build_carry_gif.py) dosyası ve Pillow ile GIF'ler yeniden oluşturulabilir.
+
+Bu proje OpenAI veya *Mushoku Tensei* yaratıcılarıyla bağlantılı değildir. Karakter adları ve tasarımları ilgili hak sahiplerine aittir.

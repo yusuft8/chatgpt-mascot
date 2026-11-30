@@ -22,6 +22,7 @@
 | **Kanae Kocho** — *Demon Slayer* | [Add to web](https://chatgpt.com/s/sharepet_6b0d4303cda08191a34b95e3fc81571c) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=kanae) | [Carry GIF](assets/carry/gif/kanae.gif) |
 | **Suma** — *Demon Slayer* | [Add to web](https://chatgpt.com/s/sharepet_6b0d4903cc94819190255690173ecf44) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=suma) | [Carry GIF](assets/carry/gif/suma.gif) |
 | **Makio** — *Demon Slayer* | [Add to web](https://chatgpt.com/s/sharepet_6b0d4f3697648191a3b29113f3f7d326) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=makio) | [Carry GIF](assets/carry/gif/makio.gif) |
+| **Mitsuri Kanroji** — *Demon Slayer* | [Add to web](https://chatgpt.com/s/sharepet_6b0d7c05e2e8819181a228d8711bf02b) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=mitsuri) | [Carry GIF](assets/carry/gif/mitsuri.gif) |
 
 ## Installation
 
@@ -53,6 +54,7 @@ Each downloadable sprite sheet is a transparent **1536 × 2288 PNG** in the v2 l
 | Kanae | [Download PNG](assets/pets/kanae.png) | [View GIF](assets/carry/gif/kanae.gif) | [PNG](assets/carry/source/kanae.png) |
 | Suma | [Download PNG](assets/pets/suma.png) | [View GIF](assets/carry/gif/suma.gif) | [PNG](assets/carry/source/suma.png) |
 | Makio | [Download PNG](assets/pets/makio.png) | [View GIF](assets/carry/gif/makio.gif) | [PNG](assets/carry/source/makio.png) |
+| Mitsuri | [Download PNG](assets/pets/mitsuri.png) | [View GIF](assets/carry/gif/mitsuri.gif) | [PNG](assets/carry/source/mitsuri.png) |
 
 The carry GIFs are previews. For the *Demon Slayer* pets, the collar-lift motion is included in the sprite sheet's directional movement rows. The older *Mushoku Tensei* carry GIFs are standalone extras. ChatGPT has no dedicated carry state, and the app decides which directional frames to play when a pet moves. The standalone GIFs can be rebuilt from their source strips with [`build_carry_gif.py`](build_carry_gif.py) and Pillow.
 

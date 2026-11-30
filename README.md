@@ -16,6 +16,7 @@
 | **Roxy Migurdia** — *Mushoku Tensei* | [Add to web](https://chatgpt.com/s/sharepet_6b0bfdd2fd308191bb8afdf05bb463c8) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=roxy) | [Carry GIF](assets/carry/gif/roxy.gif) |
 | **Sylphiette** — *Mushoku Tensei* | [Add to web](https://chatgpt.com/s/sharepet_6b0bfdd6eacc819191b1cef81df7b853) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=sylphiette) | [Carry GIF](assets/carry/gif/sylphiette.gif) |
 | **Eris Boreas Greyrat** — *Mushoku Tensei* | [Add to web](https://chatgpt.com/s/sharepet_6b0bfdd9a5c0819188c12282a8b6f6f6) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=eris) | [Carry GIF](assets/carry/gif/eris.gif) |
+| **Shinobu Kocho** — *Demon Slayer* | [Add to web](https://chatgpt.com/s/sharepet_6b0d3a1b83388191b011441b5f5d70a8) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=shinobu) | [Carry GIF](assets/carry/gif/shinobu.gif) |
 
 ## Installation
 
@@ -41,9 +42,10 @@ Each downloadable sprite sheet is a transparent **1536 × 2288 PNG** in the v2 l
 | Roxy | [Download PNG](assets/pets/roxy.png) | [View GIF](assets/carry/gif/roxy.gif) | [PNG](assets/carry/source/roxy.png) |
 | Sylphiette | [Download PNG](assets/pets/sylphiette.png) | [View GIF](assets/carry/gif/sylphiette.gif) | [PNG](assets/carry/source/sylphiette.png) |
 | Eris | [Download PNG](assets/pets/eris.png) | [View GIF](assets/carry/gif/eris.gif) | [PNG](assets/carry/source/eris.png) |
+| Shinobu | [Download PNG](assets/pets/shinobu.png) | [View GIF](assets/carry/gif/shinobu.gif) | [PNG](assets/carry/source/shinobu.png) |
 
 The carry GIFs are standalone previews. ChatGPT Pets currently has no carry or drag animation state, so moving a pet in the app will not play these GIFs. You can rebuild them from the six-pose source strips with [`build_carry_gif.py`](build_carry_gif.py) and Pillow.
 
 ## Project status and attribution
 
-This repository is an independent fan project. It is not affiliated with OpenAI or the creators of *Mushoku Tensei*. The fan-made character designs use names and visual elements owned by their respective rights holders. Sora is an original companion created for this collection.
+This repository is an independent fan project. It is not affiliated with OpenAI or the creators of *Mushoku Tensei* or *Demon Slayer*. The fan-made character designs use names and visual elements owned by their respective rights holders. Sora is an original companion created for this collection.

@@ -18,6 +18,7 @@
 | **Eris Boreas Greyrat** — *Mushoku Tensei* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0bfdd9a5c0819188c12282a8b6f6f6) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=eris) | [Taşıma GIF'i](assets/carry/gif/eris.gif) |
 | **Shinobu Kocho** — *Demon Slayer* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0d3a1b83388191b011441b5f5d70a8) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=shinobu) | [Taşıma GIF'i](assets/carry/gif/shinobu.gif) |
 | **Kanao Tsuyuri** — *Demon Slayer* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0d3d625a888191bc381dac823e5d6c) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=kanao) | [Taşıma GIF'i](assets/carry/gif/kanao.gif) |
+| **Nezuko Kamado** — *Demon Slayer* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0d3ee5b7d081919f3bb9256c3e7fca) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=nezuko) | [Taşıma GIF'i](assets/carry/gif/nezuko.gif) |
 
 ## Kurulum
 
@@ -45,6 +46,7 @@ Yukarıdan **Web'e ekle** bağlantısını açıp paylaşılan maskotu koleksiyo
 | Eris | [PNG indir](assets/pets/eris.png) | [GIF'i gör](assets/carry/gif/eris.gif) | [PNG](assets/carry/source/eris.png) |
 | Shinobu | [PNG indir](assets/pets/shinobu.png) | [GIF'i gör](assets/carry/gif/shinobu.gif) | [PNG](assets/carry/source/shinobu.png) |
 | Kanao | [PNG indir](assets/pets/kanao.png) | [GIF'i gör](assets/carry/gif/kanao.gif) | [PNG](assets/carry/source/kanao.png) |
+| Nezuko | [PNG indir](assets/pets/nezuko.png) | [GIF'i gör](assets/carry/gif/nezuko.gif) | [PNG](assets/carry/source/nezuko.png) |
 
 Taşıma GIF'leri bağımsız önizlemelerdir. ChatGPT Pets'te şu anda taşıma veya sürükleme animasyonu durumu bulunmadığından uygulamada maskotu hareket ettirmek bu GIF'leri oynatmaz. Altı pozlu kaynak şeritlerden GIF'leri [`build_carry_gif.py`](build_carry_gif.py) ve Pillow ile yeniden oluşturabilirsin.
 

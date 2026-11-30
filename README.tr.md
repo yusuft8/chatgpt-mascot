@@ -20,6 +20,7 @@
 | **Kanao Tsuyuri** — *Demon Slayer* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0d3d625a888191bc381dac823e5d6c) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=kanao) | [Taşıma GIF'i](assets/carry/gif/kanao.gif) |
 | **Nezuko Kamado** — *Demon Slayer* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0d3ee5b7d081919f3bb9256c3e7fca) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=nezuko) | [Taşıma GIF'i](assets/carry/gif/nezuko.gif) |
 | **Kanae Kocho** — *Demon Slayer* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0d4303cda08191a34b95e3fc81571c) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=kanae) | [Taşıma GIF'i](assets/carry/gif/kanae.gif) |
+| **Suma** — *Demon Slayer* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0d4903cc94819190255690173ecf44) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=suma) | [Taşıma GIF'i](assets/carry/gif/suma.gif) |
 
 ## Kurulum
 
@@ -49,8 +50,9 @@ Yukarıdan **Web'e ekle** bağlantısını açıp paylaşılan maskotu koleksiyo
 | Kanao | [PNG indir](assets/pets/kanao.png) | [GIF'i gör](assets/carry/gif/kanao.gif) | [PNG](assets/carry/source/kanao.png) |
 | Nezuko | [PNG indir](assets/pets/nezuko.png) | [GIF'i gör](assets/carry/gif/nezuko.gif) | [PNG](assets/carry/source/nezuko.png) |
 | Kanae | [PNG indir](assets/pets/kanae.png) | [GIF'i gör](assets/carry/gif/kanae.gif) | [PNG](assets/carry/source/kanae.png) |
+| Suma | [PNG indir](assets/pets/suma.png) | [GIF'i gör](assets/carry/gif/suma.gif) | [PNG](assets/carry/source/suma.png) |
 
-Taşıma GIF'leri bağımsız önizlemelerdir. ChatGPT Pets'te şu anda taşıma veya sürükleme animasyonu durumu bulunmadığından uygulamada maskotu hareket ettirmek bu GIF'leri oynatmaz. Altı pozlu kaynak şeritlerden GIF'leri [`build_carry_gif.py`](build_carry_gif.py) ve Pillow ile yeniden oluşturabilirsin.
+Taşıma GIF'leri önizlemedir. *Demon Slayer* maskotlarında enseden kıyafetten tutularak taşınma hareketi sprite sayfasının yönlü hareket satırlarına işlendi. Eski *Mushoku Tensei* taşıma GIF'leri bağımsız eklerdir. ChatGPT'de ayrı bir taşıma durumu yoktur; maskot hareket ederken hangi yönlü karelerin oynatılacağına uygulama karar verir. Bağımsız GIF'ler kaynak şeritlerden [`build_carry_gif.py`](build_carry_gif.py) ve Pillow ile yeniden oluşturulabilir.
 
 ## Proje durumu ve hak sahipliği
 

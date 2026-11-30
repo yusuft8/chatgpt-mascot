@@ -20,6 +20,7 @@
 | **Kanao Tsuyuri** — *Demon Slayer* | [Add to web](https://chatgpt.com/s/sharepet_6b0d3d625a888191bc381dac823e5d6c) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=kanao) | [Carry GIF](assets/carry/gif/kanao.gif) |
 | **Nezuko Kamado** — *Demon Slayer* | [Add to web](https://chatgpt.com/s/sharepet_6b0d3ee5b7d081919f3bb9256c3e7fca) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=nezuko) | [Carry GIF](assets/carry/gif/nezuko.gif) |
 | **Kanae Kocho** — *Demon Slayer* | [Add to web](https://chatgpt.com/s/sharepet_6b0d4303cda08191a34b95e3fc81571c) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=kanae) | [Carry GIF](assets/carry/gif/kanae.gif) |
+| **Suma** — *Demon Slayer* | [Add to web](https://chatgpt.com/s/sharepet_6b0d4903cc94819190255690173ecf44) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=suma) | [Carry GIF](assets/carry/gif/suma.gif) |
 
 ## Installation
 
@@ -49,8 +50,9 @@ Each downloadable sprite sheet is a transparent **1536 × 2288 PNG** in the v2 l
 | Kanao | [Download PNG](assets/pets/kanao.png) | [View GIF](assets/carry/gif/kanao.gif) | [PNG](assets/carry/source/kanao.png) |
 | Nezuko | [Download PNG](assets/pets/nezuko.png) | [View GIF](assets/carry/gif/nezuko.gif) | [PNG](assets/carry/source/nezuko.png) |
 | Kanae | [Download PNG](assets/pets/kanae.png) | [View GIF](assets/carry/gif/kanae.gif) | [PNG](assets/carry/source/kanae.png) |
+| Suma | [Download PNG](assets/pets/suma.png) | [View GIF](assets/carry/gif/suma.gif) | [PNG](assets/carry/source/suma.png) |
 
-The carry GIFs are standalone previews. ChatGPT Pets currently has no carry or drag animation state, so moving a pet in the app will not play these GIFs. You can rebuild them from the six-pose source strips with [`build_carry_gif.py`](build_carry_gif.py) and Pillow.
+The carry GIFs are previews. For the *Demon Slayer* pets, the collar-lift motion is included in the sprite sheet's directional movement rows. The older *Mushoku Tensei* carry GIFs are standalone extras. ChatGPT has no dedicated carry state, and the app decides which directional frames to play when a pet moves. The standalone GIFs can be rebuilt from their source strips with [`build_carry_gif.py`](build_carry_gif.py) and Pillow.
 
 ## Project status and attribution
 

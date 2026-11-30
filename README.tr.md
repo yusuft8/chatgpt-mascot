@@ -25,6 +25,7 @@
 | **Mitsuri Kanroji** — *Demon Slayer* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0d7c05e2e8819181a228d8711bf02b) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=mitsuri) | [Taşıma GIF'i](assets/carry/gif/mitsuri.gif) |
 | **Hinatsuru** — *Demon Slayer* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0de1ce1dd48191ba5c508708df0501) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=hinatsuru) | [Taşıma GIF'i](assets/carry/gif/hinatsuru.gif) |
 | **Umi Asanagi** — *I Made Friends with the Second Prettiest Girl in My Class* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0e01c93ee88191b80b0bf1a2906dad) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=umi) | [Taşıma GIF'i](assets/carry/gif/umi.gif) |
+| **Yuu Amami** — *I Made Friends with the Second Prettiest Girl in My Class* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0e0a5fcdb48191b822f126bda2bf20) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=yuu) | [Taşıma GIF'i](assets/carry/gif/yuu.gif) |
 
 ## Kurulum
 
@@ -59,9 +60,10 @@ Yukarıdan **Web'e ekle** bağlantısını açıp paylaşılan maskotu koleksiyo
 | Mitsuri | [PNG indir](assets/pets/mitsuri.png) | [GIF'i gör](assets/carry/gif/mitsuri.gif) | [PNG](assets/carry/source/mitsuri.png) |
 | Hinatsuru | [PNG indir](assets/pets/hinatsuru.png) | [GIF'i gör](assets/carry/gif/hinatsuru.gif) | [PNG](assets/carry/source/hinatsuru.png) |
 | Umi | [PNG indir](assets/pets/umi.png) | [GIF'i gör](assets/carry/gif/umi.gif) | [PNG](assets/carry/source/umi.png) |
+| Yuu | [PNG indir](assets/pets/yuu.png) | [GIF'i gör](assets/carry/gif/yuu.gif) | [PNG](assets/carry/source/yuu.png) |
 
-Taşıma GIF'leri önizlemedir. *Demon Slayer* maskotlarında enseden kıyafetten tutularak taşınma hareketi sprite sayfasının yönlü hareket satırlarına işlendi. Eski *Mushoku Tensei* taşıma GIF'leri bağımsız eklerdir. ChatGPT'de ayrı bir taşıma durumu yoktur; maskot hareket ederken hangi yönlü karelerin oynatılacağına uygulama karar verir. Bağımsız GIF'ler kaynak şeritlerden [`build_carry_gif.py`](build_carry_gif.py) ve Pillow ile yeniden oluşturulabilir.
+Taşıma GIF'leri önizlemedir. Yeni anime maskotlarında enseden kıyafetten tutularak taşınma hareketi sprite sayfasının yönlü hareket satırlarına işlendi. Eski *Mushoku Tensei* taşıma GIF'leri bağımsız eklerdir. ChatGPT'de ayrı bir taşıma durumu yoktur; maskot hareket ederken hangi yönlü karelerin oynatılacağına uygulama karar verir. Bağımsız GIF'ler kaynak şeritlerden [`build_carry_gif.py`](build_carry_gif.py) ve Pillow ile yeniden oluşturulabilir.
 
 ## Proje durumu ve hak sahipliği
 
-Bu, OpenAI, *Mushoku Tensei* veya *Demon Slayer* yaratıcılarıyla bağlantısı olmayan bağımsız bir hayran projesidir. Hayran çizimlerindeki karakter adları ve tasarım öğeleri ilgili hak sahiplerine aittir. Sora bu koleksiyon için oluşturulmuş özgün bir maskottur.
+Bu, OpenAI, *Mushoku Tensei*, *Demon Slayer*, *Blue Box* veya *I Made Friends with the Second Prettiest Girl in My Class* yaratıcılarıyla bağlantısı olmayan bağımsız bir hayran projesidir. Hayran çizimlerindeki karakter adları ve tasarım öğeleri ilgili hak sahiplerine aittir. Sora bu koleksiyon için oluşturulmuş özgün bir maskottur.

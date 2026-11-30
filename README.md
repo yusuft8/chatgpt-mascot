@@ -25,6 +25,7 @@
 | **Mitsuri Kanroji** — *Demon Slayer* | [Add to web](https://chatgpt.com/s/sharepet_6b0d7c05e2e8819181a228d8711bf02b) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=mitsuri) | [Carry GIF](assets/carry/gif/mitsuri.gif) |
 | **Hinatsuru** — *Demon Slayer* | [Add to web](https://chatgpt.com/s/sharepet_6b0de1ce1dd48191ba5c508708df0501) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=hinatsuru) | [Carry GIF](assets/carry/gif/hinatsuru.gif) |
 | **Umi Asanagi** — *I Made Friends with the Second Prettiest Girl in My Class* | [Add to web](https://chatgpt.com/s/sharepet_6b0e01c93ee88191b80b0bf1a2906dad) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=umi) | [Carry GIF](assets/carry/gif/umi.gif) |
+| **Yuu Amami** — *I Made Friends with the Second Prettiest Girl in My Class* | [Add to web](https://chatgpt.com/s/sharepet_6b0e0a5fcdb48191b822f126bda2bf20) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=yuu) | [Carry GIF](assets/carry/gif/yuu.gif) |
 
 ## Installation
 
@@ -59,9 +60,10 @@ Each downloadable sprite sheet is a transparent **1536 × 2288 PNG** in the v2 l
 | Mitsuri | [Download PNG](assets/pets/mitsuri.png) | [View GIF](assets/carry/gif/mitsuri.gif) | [PNG](assets/carry/source/mitsuri.png) |
 | Hinatsuru | [Download PNG](assets/pets/hinatsuru.png) | [View GIF](assets/carry/gif/hinatsuru.gif) | [PNG](assets/carry/source/hinatsuru.png) |
 | Umi | [Download PNG](assets/pets/umi.png) | [View GIF](assets/carry/gif/umi.gif) | [PNG](assets/carry/source/umi.png) |
+| Yuu | [Download PNG](assets/pets/yuu.png) | [View GIF](assets/carry/gif/yuu.gif) | [PNG](assets/carry/source/yuu.png) |
 
-The carry GIFs are previews. For the *Demon Slayer* pets, the collar-lift motion is included in the sprite sheet's directional movement rows. The older *Mushoku Tensei* carry GIFs are standalone extras. ChatGPT has no dedicated carry state, and the app decides which directional frames to play when a pet moves. The standalone GIFs can be rebuilt from their source strips with [`build_carry_gif.py`](build_carry_gif.py) and Pillow.
+The carry GIFs are previews. For the newer anime pets, the collar-lift motion is included in the sprite sheet's directional movement rows. The older *Mushoku Tensei* carry GIFs are standalone extras. ChatGPT has no dedicated carry state, and the app decides which directional frames to play when a pet moves. The standalone GIFs can be rebuilt from their source strips with [`build_carry_gif.py`](build_carry_gif.py) and Pillow.
 
 ## Project status and attribution
 
-This repository is an independent fan project. It is not affiliated with OpenAI or the creators of *Mushoku Tensei* or *Demon Slayer*. The fan-made character designs use names and visual elements owned by their respective rights holders. Sora is an original companion created for this collection.
+This repository is an independent fan project. It is not affiliated with OpenAI or the creators of *Mushoku Tensei*, *Demon Slayer*, *Blue Box*, or *I Made Friends with the Second Prettiest Girl in My Class*. The fan-made character designs use names and visual elements owned by their respective rights holders. Sora is an original companion created for this collection.

@@ -17,6 +17,7 @@
 | **Sylphiette** — *Mushoku Tensei* | [Add to web](https://chatgpt.com/s/sharepet_6b0bfdd6eacc819191b1cef81df7b853) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=sylphiette) | [Carry GIF](assets/carry/gif/sylphiette.gif) |
 | **Eris Boreas Greyrat** — *Mushoku Tensei* | [Add to web](https://chatgpt.com/s/sharepet_6b0bfdd9a5c0819188c12282a8b6f6f6) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=eris) | [Carry GIF](assets/carry/gif/eris.gif) |
 | **Shinobu Kocho** — *Demon Slayer* | [Add to web](https://chatgpt.com/s/sharepet_6b0d3a1b83388191b011441b5f5d70a8) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=shinobu) | [Carry GIF](assets/carry/gif/shinobu.gif) |
+| **Kanao Tsuyuri** — *Demon Slayer* | [Add to web](https://chatgpt.com/s/sharepet_6b0d3d625a888191bc381dac823e5d6c) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=kanao) | [Carry GIF](assets/carry/gif/kanao.gif) |
 
 ## Installation
 
@@ -43,6 +44,7 @@ Each downloadable sprite sheet is a transparent **1536 × 2288 PNG** in the v2 l
 | Sylphiette | [Download PNG](assets/pets/sylphiette.png) | [View GIF](assets/carry/gif/sylphiette.gif) | [PNG](assets/carry/source/sylphiette.png) |
 | Eris | [Download PNG](assets/pets/eris.png) | [View GIF](assets/carry/gif/eris.gif) | [PNG](assets/carry/source/eris.png) |
 | Shinobu | [Download PNG](assets/pets/shinobu.png) | [View GIF](assets/carry/gif/shinobu.gif) | [PNG](assets/carry/source/shinobu.png) |
+| Kanao | [Download PNG](assets/pets/kanao.png) | [View GIF](assets/carry/gif/kanao.gif) | [PNG](assets/carry/source/kanao.png) |
 
 The carry GIFs are standalone previews. ChatGPT Pets currently has no carry or drag animation state, so moving a pet in the app will not play these GIFs. You can rebuild them from the six-pose source strips with [`build_carry_gif.py`](build_carry_gif.py) and Pillow.
 

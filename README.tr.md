@@ -23,6 +23,7 @@
 | **Suma** — *Demon Slayer* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0d4903cc94819190255690173ecf44) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=suma) | [Taşıma GIF'i](assets/carry/gif/suma.gif) |
 | **Makio** — *Demon Slayer* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0d4f3697648191a3b29113f3f7d326) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=makio) | [Taşıma GIF'i](assets/carry/gif/makio.gif) |
 | **Mitsuri Kanroji** — *Demon Slayer* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0d7c05e2e8819181a228d8711bf02b) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=mitsuri) | [Taşıma GIF'i](assets/carry/gif/mitsuri.gif) |
+| **Hinatsuru** — *Demon Slayer* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0de1ce1dd48191ba5c508708df0501) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=hinatsuru) | [Taşıma GIF'i](assets/carry/gif/hinatsuru.gif) |
 
 ## Kurulum
 
@@ -55,6 +56,7 @@ Yukarıdan **Web'e ekle** bağlantısını açıp paylaşılan maskotu koleksiyo
 | Suma | [PNG indir](assets/pets/suma.png) | [GIF'i gör](assets/carry/gif/suma.gif) | [PNG](assets/carry/source/suma.png) |
 | Makio | [PNG indir](assets/pets/makio.png) | [GIF'i gör](assets/carry/gif/makio.gif) | [PNG](assets/carry/source/makio.png) |
 | Mitsuri | [PNG indir](assets/pets/mitsuri.png) | [GIF'i gör](assets/carry/gif/mitsuri.gif) | [PNG](assets/carry/source/mitsuri.png) |
+| Hinatsuru | [PNG indir](assets/pets/hinatsuru.png) | [GIF'i gör](assets/carry/gif/hinatsuru.gif) | [PNG](assets/carry/source/hinatsuru.png) |
 
 Taşıma GIF'leri önizlemedir. *Demon Slayer* maskotlarında enseden kıyafetten tutularak taşınma hareketi sprite sayfasının yönlü hareket satırlarına işlendi. Eski *Mushoku Tensei* taşıma GIF'leri bağımsız eklerdir. ChatGPT'de ayrı bir taşıma durumu yoktur; maskot hareket ederken hangi yönlü karelerin oynatılacağına uygulama karar verir. Bağımsız GIF'ler kaynak şeritlerden [`build_carry_gif.py`](build_carry_gif.py) ve Pillow ile yeniden oluşturulabilir.
 

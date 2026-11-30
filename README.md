@@ -26,6 +26,7 @@
 | **Hinatsuru** — *Demon Slayer* | [Add to web](https://chatgpt.com/s/sharepet_6b0de1ce1dd48191ba5c508708df0501) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=hinatsuru) | [Carry GIF](assets/carry/gif/hinatsuru.gif) |
 | **Umi Asanagi** — *I Made Friends with the Second Prettiest Girl in My Class* | [Add to web](https://chatgpt.com/s/sharepet_6b0e01c93ee88191b80b0bf1a2906dad) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=umi) | [Carry GIF](assets/carry/gif/umi.gif) |
 | **Yuu Amami** — *I Made Friends with the Second Prettiest Girl in My Class* | [Add to web](https://chatgpt.com/s/sharepet_6b0e0a5fcdb48191b822f126bda2bf20) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=yuu) | [Carry GIF](assets/carry/gif/yuu.gif) |
+| **Chinatsu Kano** — *Blue Box* | [Add to web](https://chatgpt.com/s/sharepet_6b0e0b3ec5888191a281f181d75362ff) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=chinatsu) | [Carry GIF](assets/carry/gif/chinatsu.gif) |
 
 ## Installation
 
@@ -61,6 +62,7 @@ Each downloadable sprite sheet is a transparent **1536 × 2288 PNG** in the v2 l
 | Hinatsuru | [Download PNG](assets/pets/hinatsuru.png) | [View GIF](assets/carry/gif/hinatsuru.gif) | [PNG](assets/carry/source/hinatsuru.png) |
 | Umi | [Download PNG](assets/pets/umi.png) | [View GIF](assets/carry/gif/umi.gif) | [PNG](assets/carry/source/umi.png) |
 | Yuu | [Download PNG](assets/pets/yuu.png) | [View GIF](assets/carry/gif/yuu.gif) | [PNG](assets/carry/source/yuu.png) |
+| Chinatsu | [Download PNG](assets/pets/chinatsu.png) | [View GIF](assets/carry/gif/chinatsu.gif) | [PNG](assets/carry/source/chinatsu.png) |
 
 The carry GIFs are previews. For the newer anime pets, the collar-lift motion is included in the sprite sheet's directional movement rows. The older *Mushoku Tensei* carry GIFs are standalone extras. ChatGPT has no dedicated carry state, and the app decides which directional frames to play when a pet moves. The standalone GIFs can be rebuilt from their source strips with [`build_carry_gif.py`](build_carry_gif.py) and Pillow.
 

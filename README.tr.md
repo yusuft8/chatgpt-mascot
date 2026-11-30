@@ -26,6 +26,7 @@
 | **Hinatsuru** — *Demon Slayer* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0de1ce1dd48191ba5c508708df0501) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=hinatsuru) | [Taşıma GIF'i](assets/carry/gif/hinatsuru.gif) |
 | **Umi Asanagi** — *I Made Friends with the Second Prettiest Girl in My Class* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0e01c93ee88191b80b0bf1a2906dad) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=umi) | [Taşıma GIF'i](assets/carry/gif/umi.gif) |
 | **Yuu Amami** — *I Made Friends with the Second Prettiest Girl in My Class* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0e0a5fcdb48191b822f126bda2bf20) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=yuu) | [Taşıma GIF'i](assets/carry/gif/yuu.gif) |
+| **Chinatsu Kano** — *Blue Box* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0e0b3ec5888191a281f181d75362ff) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=chinatsu) | [Taşıma GIF'i](assets/carry/gif/chinatsu.gif) |
 
 ## Kurulum
 
@@ -61,6 +62,7 @@ Yukarıdan **Web'e ekle** bağlantısını açıp paylaşılan maskotu koleksiyo
 | Hinatsuru | [PNG indir](assets/pets/hinatsuru.png) | [GIF'i gör](assets/carry/gif/hinatsuru.gif) | [PNG](assets/carry/source/hinatsuru.png) |
 | Umi | [PNG indir](assets/pets/umi.png) | [GIF'i gör](assets/carry/gif/umi.gif) | [PNG](assets/carry/source/umi.png) |
 | Yuu | [PNG indir](assets/pets/yuu.png) | [GIF'i gör](assets/carry/gif/yuu.gif) | [PNG](assets/carry/source/yuu.png) |
+| Chinatsu | [PNG indir](assets/pets/chinatsu.png) | [GIF'i gör](assets/carry/gif/chinatsu.gif) | [PNG](assets/carry/source/chinatsu.png) |
 
 Taşıma GIF'leri önizlemedir. Yeni anime maskotlarında enseden kıyafetten tutularak taşınma hareketi sprite sayfasının yönlü hareket satırlarına işlendi. Eski *Mushoku Tensei* taşıma GIF'leri bağımsız eklerdir. ChatGPT'de ayrı bir taşıma durumu yoktur; maskot hareket ederken hangi yönlü karelerin oynatılacağına uygulama karar verir. Bağımsız GIF'ler kaynak şeritlerden [`build_carry_gif.py`](build_carry_gif.py) ve Pillow ile yeniden oluşturulabilir.
 

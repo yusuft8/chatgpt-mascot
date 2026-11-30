@@ -21,6 +21,7 @@
 | **Nezuko Kamado** — *Demon Slayer* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0d3ee5b7d081919f3bb9256c3e7fca) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=nezuko) | [Taşıma GIF'i](assets/carry/gif/nezuko.gif) |
 | **Kanae Kocho** — *Demon Slayer* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0d4303cda08191a34b95e3fc81571c) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=kanae) | [Taşıma GIF'i](assets/carry/gif/kanae.gif) |
 | **Suma** — *Demon Slayer* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0d4903cc94819190255690173ecf44) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=suma) | [Taşıma GIF'i](assets/carry/gif/suma.gif) |
+| **Makio** — *Demon Slayer* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0d4f3697648191a3b29113f3f7d326) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=makio) | [Taşıma GIF'i](assets/carry/gif/makio.gif) |
 
 ## Kurulum
 
@@ -51,6 +52,7 @@ Yukarıdan **Web'e ekle** bağlantısını açıp paylaşılan maskotu koleksiyo
 | Nezuko | [PNG indir](assets/pets/nezuko.png) | [GIF'i gör](assets/carry/gif/nezuko.gif) | [PNG](assets/carry/source/nezuko.png) |
 | Kanae | [PNG indir](assets/pets/kanae.png) | [GIF'i gör](assets/carry/gif/kanae.gif) | [PNG](assets/carry/source/kanae.png) |
 | Suma | [PNG indir](assets/pets/suma.png) | [GIF'i gör](assets/carry/gif/suma.gif) | [PNG](assets/carry/source/suma.png) |
+| Makio | [PNG indir](assets/pets/makio.png) | [GIF'i gör](assets/carry/gif/makio.gif) | [PNG](assets/carry/source/makio.png) |
 
 Taşıma GIF'leri önizlemedir. *Demon Slayer* maskotlarında enseden kıyafetten tutularak taşınma hareketi sprite sayfasının yönlü hareket satırlarına işlendi. Eski *Mushoku Tensei* taşıma GIF'leri bağımsız eklerdir. ChatGPT'de ayrı bir taşıma durumu yoktur; maskot hareket ederken hangi yönlü karelerin oynatılacağına uygulama karar verir. Bağımsız GIF'ler kaynak şeritlerden [`build_carry_gif.py`](build_carry_gif.py) ve Pillow ile yeniden oluşturulabilir.
 

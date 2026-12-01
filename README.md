@@ -29,6 +29,7 @@
 | **Chinatsu Kano** — *Blue Box* | [Add to web](https://chatgpt.com/s/sharepet_6b0e0b3ec5888191a281f181d75362ff) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=chinatsu) | [Carry GIF](assets/carry/gif/chinatsu.gif) |
 | **Yor Forger** — *Spy × Family* | [Add to web](https://chatgpt.com/s/sharepet_6b0e758f17bc8191b46e363484095a01) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=yor) | [Carry GIF](assets/carry/gif/yor.gif) |
 | **Nobara Kugisaki** — *Jujutsu Kaisen* | [Add to web](https://chatgpt.com/s/sharepet_6b0e76ba63b48191b3be7d66142682c4) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=nobara) | [Carry GIF](assets/carry/gif/nobara.gif) |
+| **Cha Hae-in** — *Solo Leveling* | [Add to web](https://chatgpt.com/s/sharepet_6b0e776013a48191aed284a916c987b5) | [Open installer](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=cha-hae-in) | [Carry GIF](assets/carry/gif/cha-hae-in.gif) |
 
 ## Installation
 
@@ -67,6 +68,7 @@ Each downloadable sprite sheet is a transparent **1536 × 2288 PNG** in the v2 l
 | Chinatsu | [Download PNG](assets/pets/chinatsu.png) | [View GIF](assets/carry/gif/chinatsu.gif) | [PNG](assets/carry/source/chinatsu.png) |
 | Yor Forger | [Download PNG](assets/pets/yor.png) | [View GIF](assets/carry/gif/yor.gif) | [PNG](assets/carry/source/yor.png) |
 | Nobara Kugisaki | [Download PNG](assets/pets/nobara.png) | [View GIF](assets/carry/gif/nobara.gif) | [PNG](assets/carry/source/nobara.png) |
+| Cha Hae-in | [Download PNG](assets/pets/cha-hae-in.png) | [View GIF](assets/carry/gif/cha-hae-in.gif) | [PNG](assets/carry/source/cha-hae-in.png) |
 
 The carry GIFs are previews. For the newer anime pets, the collar-lift motion is included in the sprite sheet's directional movement rows. The older *Mushoku Tensei* carry GIFs are standalone extras. ChatGPT has no dedicated carry state, and the app decides which directional frames to play when a pet moves. The standalone GIFs can be rebuilt from their source strips with [`build_carry_gif.py`](build_carry_gif.py) and Pillow.
 

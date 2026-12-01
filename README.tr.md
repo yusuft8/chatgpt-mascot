@@ -29,6 +29,7 @@
 | **Chinatsu Kano** — *Blue Box* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0e0b3ec5888191a281f181d75362ff) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=chinatsu) | [Taşıma GIF'i](assets/carry/gif/chinatsu.gif) |
 | **Yor Forger** — *Spy × Family* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0e758f17bc8191b46e363484095a01) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=yor) | [Taşıma GIF'i](assets/carry/gif/yor.gif) |
 | **Nobara Kugisaki** — *Jujutsu Kaisen* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0e76ba63b48191b3be7d66142682c4) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=nobara) | [Taşıma GIF'i](assets/carry/gif/nobara.gif) |
+| **Cha Hae-in** — *Solo Leveling* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0e776013a48191aed284a916c987b5) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=cha-hae-in) | [Taşıma GIF'i](assets/carry/gif/cha-hae-in.gif) |
 
 ## Kurulum
 
@@ -67,6 +68,7 @@ Yukarıdan **Web'e ekle** bağlantısını açıp paylaşılan maskotu koleksiyo
 | Chinatsu | [PNG indir](assets/pets/chinatsu.png) | [GIF'i gör](assets/carry/gif/chinatsu.gif) | [PNG](assets/carry/source/chinatsu.png) |
 | Yor Forger | [PNG indir](assets/pets/yor.png) | [GIF'i gör](assets/carry/gif/yor.gif) | [PNG](assets/carry/source/yor.png) |
 | Nobara Kugisaki | [PNG indir](assets/pets/nobara.png) | [GIF'i gör](assets/carry/gif/nobara.gif) | [PNG](assets/carry/source/nobara.png) |
+| Cha Hae-in | [PNG indir](assets/pets/cha-hae-in.png) | [GIF'i gör](assets/carry/gif/cha-hae-in.gif) | [PNG](assets/carry/source/cha-hae-in.png) |
 
 Taşıma GIF'leri önizlemedir. Yeni anime maskotlarında enseden kıyafetten tutularak taşınma hareketi sprite sayfasının yönlü hareket satırlarına işlendi. Eski *Mushoku Tensei* taşıma GIF'leri bağımsız eklerdir. ChatGPT'de ayrı bir taşıma durumu yoktur; maskot hareket ederken hangi yönlü karelerin oynatılacağına uygulama karar verir. Bağımsız GIF'ler kaynak şeritlerden [`build_carry_gif.py`](build_carry_gif.py) ve Pillow ile yeniden oluşturulabilir.
 

@@ -27,6 +27,7 @@
 | **Umi Asanagi** — *I Made Friends with the Second Prettiest Girl in My Class* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0e01c93ee88191b80b0bf1a2906dad) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=umi) | [Taşıma GIF'i](assets/carry/gif/umi.gif) |
 | **Yuu Amami** — *I Made Friends with the Second Prettiest Girl in My Class* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0e0a5fcdb48191b822f126bda2bf20) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=yuu) | [Taşıma GIF'i](assets/carry/gif/yuu.gif) |
 | **Chinatsu Kano** — *Blue Box* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0e0b3ec5888191a281f181d75362ff) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=chinatsu) | [Taşıma GIF'i](assets/carry/gif/chinatsu.gif) |
+| **Yor Forger** — *Spy × Family* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0e758f17bc8191b46e363484095a01) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=yor) | [Taşıma GIF'i](assets/carry/gif/yor.gif) |
 
 ## Kurulum
 
@@ -63,9 +64,10 @@ Yukarıdan **Web'e ekle** bağlantısını açıp paylaşılan maskotu koleksiyo
 | Umi | [PNG indir](assets/pets/umi.png) | [GIF'i gör](assets/carry/gif/umi.gif) | [PNG](assets/carry/source/umi.png) |
 | Yuu | [PNG indir](assets/pets/yuu.png) | [GIF'i gör](assets/carry/gif/yuu.gif) | [PNG](assets/carry/source/yuu.png) |
 | Chinatsu | [PNG indir](assets/pets/chinatsu.png) | [GIF'i gör](assets/carry/gif/chinatsu.gif) | [PNG](assets/carry/source/chinatsu.png) |
+| Yor Forger | [PNG indir](assets/pets/yor.png) | [GIF'i gör](assets/carry/gif/yor.gif) | [PNG](assets/carry/source/yor.png) |
 
 Taşıma GIF'leri önizlemedir. Yeni anime maskotlarında enseden kıyafetten tutularak taşınma hareketi sprite sayfasının yönlü hareket satırlarına işlendi. Eski *Mushoku Tensei* taşıma GIF'leri bağımsız eklerdir. ChatGPT'de ayrı bir taşıma durumu yoktur; maskot hareket ederken hangi yönlü karelerin oynatılacağına uygulama karar verir. Bağımsız GIF'ler kaynak şeritlerden [`build_carry_gif.py`](build_carry_gif.py) ve Pillow ile yeniden oluşturulabilir.
 
 ## Proje durumu ve hak sahipliği
 
-Bu, OpenAI, *Mushoku Tensei*, *Demon Slayer*, *Blue Box* veya *I Made Friends with the Second Prettiest Girl in My Class* yaratıcılarıyla bağlantısı olmayan bağımsız bir hayran projesidir. Hayran çizimlerindeki karakter adları ve tasarım öğeleri ilgili hak sahiplerine aittir. Sora bu koleksiyon için oluşturulmuş özgün bir maskottur.
+Bu, OpenAI, *Mushoku Tensei*, *Demon Slayer*, *Blue Box*, *I Made Friends with the Second Prettiest Girl in My Class*, *Spy × Family*, *Jujutsu Kaisen*, *Solo Leveling* veya *The Fragrant Flower Blooms with Dignity* yaratıcılarıyla bağlantısı olmayan bağımsız bir hayran projesidir. Hayran çizimlerindeki karakter adları ve tasarım öğeleri ilgili hak sahiplerine aittir. Sora bu koleksiyon için oluşturulmuş özgün bir maskottur.

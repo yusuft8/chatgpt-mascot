@@ -31,6 +31,7 @@
 | **Nobara Kugisaki** — *Jujutsu Kaisen* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0e76ba63b48191b3be7d66142682c4) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=nobara) | [Taşıma GIF'i](assets/carry/gif/nobara.gif) |
 | **Cha Hae-in** — *Solo Leveling* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0e776013a48191aed284a916c987b5) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=cha-hae-in) | [Taşıma GIF'i](assets/carry/gif/cha-hae-in.gif) |
 | **Hina Chono** — *Blue Box* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0ee29cc4708191906e8b91c809f9f1) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=hina) | [Taşıma GIF'i](assets/carry/gif/hina.gif) |
+| **Maki Zenin (Awakened)** — *Jujutsu Kaisen* | [Web'e ekle](https://chatgpt.com/s/sharepet_6b0f362e4b1c819185f1c6015fd71ebe) | [Kurulumu aç](https://yusuft8.github.io/sora-chatgpt-pet/install.html?pet=maki) | [Taşıma GIF'i](assets/carry/gif/maki.gif) |
 
 ## Kurulum
 
@@ -71,6 +72,7 @@ Yukarıdan **Web'e ekle** bağlantısını açıp paylaşılan maskotu koleksiyo
 | Nobara Kugisaki | [PNG indir](assets/pets/nobara.png) | [GIF'i gör](assets/carry/gif/nobara.gif) | [PNG](assets/carry/source/nobara.png) |
 | Cha Hae-in | [PNG indir](assets/pets/cha-hae-in.png) | [GIF'i gör](assets/carry/gif/cha-hae-in.gif) | [PNG](assets/carry/source/cha-hae-in.png) |
 | Hina Chono | [PNG indir](assets/pets/hina.png) | [GIF'i gör](assets/carry/gif/hina.gif) | [PNG](assets/carry/source/hina.png) |
+| Maki Zenin (Awakened) | [PNG indir](assets/pets/maki.png) | [GIF'i gör](assets/carry/gif/maki.gif) | [PNG](assets/carry/source/maki.png) |
 
 Taşıma GIF'leri önizlemedir. Yeni anime maskotlarında enseden kıyafetten tutularak taşınma hareketi sprite sayfasının yönlü hareket satırlarına işlendi. Eski *Mushoku Tensei* taşıma GIF'leri bağımsız eklerdir. ChatGPT'de ayrı bir taşıma durumu yoktur; maskot hareket ederken hangi yönlü karelerin oynatılacağına uygulama karar verir. Bağımsız GIF'ler kaynak şeritlerden [`build_carry_gif.py`](build_carry_gif.py) ve Pillow ile yeniden oluşturulabilir.
 

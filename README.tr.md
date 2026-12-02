@@ -76,7 +76,7 @@ Yukarıdan **Web'e ekle** bağlantısını açıp paylaşılan maskotu koleksiyo
 | Maki Zenin (Awakened) | [PNG indir](assets/pets/maki.png) | [GIF'i gör](assets/carry/gif/maki.gif) | [PNG](assets/carry/source/maki.png) |
 | Kaoruko Waguri | [PNG indir](assets/pets/kaoruko.png) | [GIF'i gör](assets/carry/gif/kaoruko.gif) | [PNG](assets/carry/source/kaoruko.png) |
 
-Taşıma GIF'leri önizlemedir. Yeni anime maskotlarında enseden kıyafetten tutularak taşınma hareketi sprite sayfasının yönlü hareket satırlarına işlendi. Roxy ve Sylphiette’de bu hareket iki yönlü satıra işlendi; Eris taşıma GIF'i hâlâ bağımsız bir ektir. ChatGPT'de ayrı bir taşıma durumu yoktur; maskot hareket ederken hangi yönlü karelerin oynatılacağına uygulama karar verir. Bağımsız GIF'ler kaynak şeritlerden [`build_carry_gif.py`](build_carry_gif.py) ve Pillow ile yeniden oluşturulabilir.
+Taşıma GIF'leri önizlemedir. Yeni anime maskotlarında enseden kıyafetten tutularak taşınma hareketi sprite sayfasının yönlü hareket satırlarına işlendi. Roxy, Sylphiette ve Eris’te bu hareket iki yönlü satıra işlendi. ChatGPT'de ayrı bir taşıma durumu yoktur; maskot hareket ederken hangi yönlü karelerin oynatılacağına uygulama karar verir. Bağımsız GIF'ler kaynak şeritlerden [`build_carry_gif.py`](build_carry_gif.py) ve Pillow ile yeniden oluşturulabilir.
 
 ## Proje durumu ve hak sahipliği
 

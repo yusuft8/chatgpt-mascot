@@ -76,7 +76,7 @@ Each downloadable sprite sheet is a transparent **1536 × 2288 PNG** in the v2 l
 | Maki Zenin (Awakened) | [Download PNG](assets/pets/maki.png) | [View GIF](assets/carry/gif/maki.gif) | [PNG](assets/carry/source/maki.png) |
 | Kaoruko Waguri | [Download PNG](assets/pets/kaoruko.png) | [View GIF](assets/carry/gif/kaoruko.gif) | [PNG](assets/carry/source/kaoruko.png) |
 
-The carry GIFs are previews. For the newer anime pets, the collar-lift motion is included in the sprite sheet's directional movement rows. Roxy now includes this motion in both directional rows; the Sylphiette and Eris carry GIFs are still standalone extras. ChatGPT has no dedicated carry state, and the app decides which directional frames to play when a pet moves. The standalone GIFs can be rebuilt from their source strips with [`build_carry_gif.py`](build_carry_gif.py) and Pillow.
+The carry GIFs are previews. For the newer anime pets, the collar-lift motion is included in the sprite sheet's directional movement rows. Roxy and Sylphiette now include this motion in both directional rows; the Eris carry GIF is still a standalone extra. ChatGPT has no dedicated carry state, and the app decides which directional frames to play when a pet moves. The standalone GIFs can be rebuilt from their source strips with [`build_carry_gif.py`](build_carry_gif.py) and Pillow.
 
 ## Project status and attribution
 

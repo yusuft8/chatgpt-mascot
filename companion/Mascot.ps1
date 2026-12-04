@@ -46,6 +46,8 @@ $script:frame = 0
 $script:celebrateUntil = [DateTime]::MinValue
 $script:lastX = 0
 $script:dragging = $false
+$script:dragStart = $null
+$script:windowStart = $null
 
 function Set-Pet($pet) {
     $bitmap = New-Object Windows.Media.Imaging.BitmapImage
@@ -71,12 +73,34 @@ $close.Add_Click({ $window.Close() })
 $menu.Items.Add($close) | Out-Null
 Set-Pet $pets[0]
 
-$image.Add_MouseLeftButtonDown({
-    $script:dragging = $true
-    $script:lastX = [Windows.Forms.Cursor]::Position.X
-    try { $window.DragMove() } finally { $script:dragging = $false; $script:row = 0 }
-})
 Add-Type -AssemblyName System.Windows.Forms
+function Move-Pet($position) {
+    $transform = [Windows.PresentationSource]::FromVisual($window).CompositionTarget.TransformFromDevice
+    $point = $transform.Transform((New-Object Windows.Point $position.X, $position.Y))
+    $window.Left = $script:windowStart.X + $point.X - $script:dragStart.X
+    $window.Top = $script:windowStart.Y + $point.Y - $script:dragStart.Y
+    if ($position.X -gt $script:lastX) { $script:row = 1 }
+    elseif ($position.X -lt $script:lastX) { $script:row = 2 }
+    $script:lastX = $position.X
+}
+$image.Add_MouseLeftButtonDown({
+    $position = [Windows.Forms.Cursor]::Position
+    $transform = [Windows.PresentationSource]::FromVisual($window).CompositionTarget.TransformFromDevice
+    $script:dragStart = $transform.Transform((New-Object Windows.Point $position.X, $position.Y))
+    $script:windowStart = New-Object Windows.Point $window.Left, $window.Top
+    $script:lastX = $position.X
+    $script:dragging = $image.CaptureMouse()
+})
+$image.Add_MouseMove({
+    if (-not $script:dragging) { return }
+    Move-Pet ([Windows.Forms.Cursor]::Position)
+})
+$image.Add_MouseLeftButtonUp({
+    $script:dragging = $false
+    $script:row = 0
+    $image.ReleaseMouseCapture()
+})
+$image.Add_LostMouseCapture({ $script:dragging = $false; $script:row = 0 })
 $timer = New-Object Windows.Threading.DispatcherTimer
 $timer.Interval = [TimeSpan]::FromMilliseconds(120)
 $tick = {
@@ -90,13 +114,10 @@ $tick = {
             Remove-Item -LiteralPath $file.FullName -Force -ErrorAction SilentlyContinue
         } catch { }
     }
-    if ($script:dragging) {
-        $x = [Windows.Forms.Cursor]::Position.X
-        if ($x -gt $script:lastX) { $script:row = 1 }
-        elseif ($x -lt $script:lastX) { $script:row = 2 }
-        $script:lastX = $x
-    } elseif ([DateTime]::UtcNow -lt $script:celebrateUntil) { $script:row = 8 }
-    else { $script:row = 0 }
+    if (-not $script:dragging) {
+        if ([DateTime]::UtcNow -lt $script:celebrateUntil) { $script:row = 8 }
+        else { $script:row = 0 }
+    }
     $count = if ($script:row -in @(1, 2)) { 8 } else { 6 }
     $script:frame = ($script:frame + 1) % $count
     $rect = New-Object Windows.Int32Rect ($script:frame * 192), ($script:row * 208), 192, 208
@@ -111,12 +132,24 @@ if ($SelfTest) {
         $menu.Items[1].RaiseEvent((New-Object Windows.RoutedEventArgs ([Windows.Controls.MenuItem]::ClickEvent)))
         if ($script:atlas.UriSource.LocalPath -ne $pets[1].Path) { throw 'Character selection failed.' }
     }
+    $transform = [Windows.PresentationSource]::FromVisual($window).CompositionTarget.TransformFromDevice
+    $script:dragStart = $transform.Transform((New-Object Windows.Point 100, 100))
+    $script:windowStart = New-Object Windows.Point $window.Left, $window.Top
+    $script:lastX = 100
+    $script:dragging = $true
+    Move-Pet (New-Object Drawing.Point 120, 100)
+    & $tick
+    if ($script:row -ne 1 -or $window.Left -le $script:windowStart.X) { throw 'Right carry failed.' }
+    Move-Pet (New-Object Drawing.Point 90, 100)
+    & $tick
+    if ($script:row -ne 2 -or $window.Left -ge $script:windowStart.X) { throw 'Left carry failed.' }
+    $script:dragging = $false
     $testEvent = Join-Path $eventRoot ('event-' + [Guid]::NewGuid().ToString('N') + '.json')
     [IO.File]::WriteAllText($testEvent, '{"state":"celebrate"}')
     & $tick
     if ($script:row -ne 8 -or (Test-Path -LiteralPath $testEvent)) { throw 'Celebration event failed.' }
     $window.Close()
-    Write-Output 'PASS: window, character selection, idle and celebration event'
+    Write-Output 'PASS: window, character selection, both carry directions and celebration event'
     return
 }
 $window.Add_Closed({ $timer.Stop() })

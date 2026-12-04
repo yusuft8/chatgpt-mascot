@@ -22,6 +22,12 @@ En güncel paketi indirip ayıkla ve o bilgisayarda **Install-All.cmd** dosyası
 
 Toplu kurulum **Windows üzerinde Codex masaüstü uygulamasının Mini ve maskotlar özelliği** içindir. Özel maskot desteği kurulu uygulama sürümüne bağlıdır. Liste güncellenmediyse uygulamayı yeniden açıp **Mini ve maskotlar** listesini tekrar yenile.
 
+## Windows'ta Claude Code
+
+Aynı ZIP'i ayıkladıktan sonra **Install-Claude.cmd** dosyasını çalıştır ve **Start-Mascot.cmd** ile maskotu aç. Kurulumdan sonra Claude Code'u yeniden başlat. Karaktere sağ tıklayarak başka birini seçebilir, sürükleyerek yerini değiştirebilirsin. Claude Code yanıtını bitirdiğinde maskot sevinir.
+
+Bu özellik ayrı bir masaüstü penceresi kullanır ve Claude Code kullanıcı ayarlarına olay bağlantıları ekler. Mevcut ayarlar korunur ve yedeklenir. Animasyonu görmek için maskot penceresi açık olmalıdır.
+
 ## Animasyon dosyaları
 
 Her maskot, saydam 1536 × 2288 PNG içinde 73 kare içerir. Sprite dosyaları paketin `assets/pets`, taşıma önizlemeleri `assets/carry/gif` klasöründedir. Sürükleme sırasında oynatılacak hareketi uygulama seçer.

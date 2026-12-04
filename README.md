@@ -22,6 +22,12 @@ Download and extract the latest pack, then run **Install-All.cmd** on that compu
 
 The bundled installer targets **Windows and the Codex desktop Mini and pets feature**. Custom pet support depends on the installed app version. If the list has not refreshed, reopen the app and refresh **Mini and pets** again.
 
+## Claude Code on Windows
+
+After extracting the same ZIP, run **Install-Claude.cmd**, then open **Start-Mascot.cmd**. Restart Claude Code after installation. Right-click the character to choose another one and drag it to move it. The mascot celebrates when Claude Code finishes a response.
+
+This uses a separate desktop window and installs Claude Code hooks in your user settings. Existing settings are preserved and backed up. The mascot window must be open to show the animation.
+
 ## Animation files
 
 Each mascot contains 73 frames in a transparent 1536 × 2288 PNG. The pack includes the sprite sheets in `assets/pets` and carrying previews in `assets/carry/gif`. The app selects the movement to play while dragging.

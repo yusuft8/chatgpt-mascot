@@ -22,16 +22,26 @@ try {
     if (-not $settings.PSObject.Properties['hooks']) { $settings | Add-Member -NotePropertyName hooks -NotePropertyValue ([PSCustomObject]@{}) }
     if ($settings.hooks -isnot [PSCustomObject]) { throw 'Claude hooks must be a JSON object.' }
     $scriptPath = (Join-Path $CompanionPath 'Claude-Event.ps1').Replace('\', '/')
-    if ($scriptPath.Contains("'")) { throw 'The installation path cannot contain an apostrophe.' }
-    foreach ($entry in @(@('UserPromptSubmit', 'working'), @('Stop', 'celebrate'))) {
-        $eventName, $state = $entry
-        $command = "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File '$scriptPath' -State $state"
-        $hook = [PSCustomObject]@{ hooks = @([PSCustomObject]@{ type = 'command'; command = $command; timeout = 5 }) }
+    $quotedPath = "'" + $scriptPath.Replace("'", "'\''") + "'"
+    foreach ($eventName in @('UserPromptSubmit', 'Stop')) {
         $property = $settings.hooks.PSObject.Properties[$eventName]
         $existing = if ($property) { @($property.Value) } else { @() }
-        $existing = @($existing | Where-Object { -not (@($_.hooks) | Where-Object { $_.command -and $_.command -match 'AnimeMascot/Claude-Event\.ps1' }) })
-        if ($property) { $property.Value = @($existing) + @($hook) }
-        else { $settings.hooks | Add-Member -NotePropertyName $eventName -NotePropertyValue (@($existing) + @($hook)) }
+        $preserved = @()
+        foreach ($group in $existing) {
+            $ours = @($group.hooks | Where-Object {
+                $_.command -and ($_.command.IndexOf($scriptPath, [StringComparison]::OrdinalIgnoreCase) -ge 0 -or
+                    $_.command.IndexOf($quotedPath, [StringComparison]::OrdinalIgnoreCase) -ge 0)
+            })
+            if ($ours.Count -eq 0) { $preserved += $group; continue }
+            $group.hooks = @($group.hooks | Where-Object { $_ -notin $ours })
+            if ($group.hooks.Count -gt 0) { $preserved += $group }
+        }
+        if ($eventName -eq 'Stop') {
+            $command = "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $quotedPath -State celebrate"
+            $preserved += [PSCustomObject]@{ hooks = @([PSCustomObject]@{ type = 'command'; command = $command; timeout = 5 }) }
+        }
+        if ($property) { $property.Value = @($preserved) }
+        elseif ($preserved.Count -gt 0) { $settings.hooks | Add-Member -NotePropertyName $eventName -NotePropertyValue @($preserved) }
     }
     $temp = $SettingsPath + '.' + [Guid]::NewGuid().ToString('N') + '.tmp'
     [IO.File]::WriteAllText($temp, ($settings | ConvertTo-Json -Depth 100), (New-Object Text.UTF8Encoding($false)))

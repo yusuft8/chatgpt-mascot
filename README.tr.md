@@ -28,6 +28,12 @@ Aynı ZIP'i ayıkladıktan sonra **Install-Claude.cmd** dosyasını çalıştır
 
 Bu özellik ayrı bir masaüstü penceresi kullanır ve Claude Code kullanıcı ayarlarına olay bağlantıları ekler. Mevcut ayarlar korunur ve yedeklenir. Animasyonu görmek için maskot penceresi açık olmalıdır.
 
+## Windows'ta OpenCode
+
+Aynı ZIP'i ayıkladıktan sonra **Install-OpenCode.cmd** dosyasını çalıştır ve **Start-Mascot.cmd** ile maskotu aç. Kurulumdan sonra OpenCode'u yeniden başlat. Karaktere sağ tıklayarak istediğin maskotu seçebilir, sürükleyerek taşıyabilirsin. OpenCode'da bir görev tamamlandığında sevinme animasyonu oynar.
+
+Kurulum, OpenCode 2 için yerel bir eklenti ekler ve Claude Code kurulumu ile aynı masaüstü penceresini ve karakter dosyalarını kullanır.
+
 ## Animasyon dosyaları
 
 Her maskot, saydam 1536 × 2288 PNG içinde 73 kare içerir. Sprite dosyaları paketin `assets/pets`, taşıma önizlemeleri `assets/carry/gif` klasöründedir. Sürükleme sırasında oynatılacak hareketi uygulama seçer.

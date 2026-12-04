@@ -28,6 +28,12 @@ After extracting the same ZIP, run **Install-Claude.cmd**, then open **Start-Mas
 
 This uses a separate desktop window and installs Claude Code hooks in your user settings. Existing settings are preserved and backed up. The mascot window must be open to show the animation.
 
+## OpenCode on Windows
+
+After extracting the same ZIP, run **Install-OpenCode.cmd**, then open **Start-Mascot.cmd**. Restart OpenCode after installation. Right-click the mascot to choose a character and drag it to move it. A completed OpenCode task triggers the celebration animation.
+
+The installer adds a local plugin for OpenCode 2 and uses the same desktop mascot window and character files as the Claude Code setup.
+
 ## Animation files
 
 Each mascot contains 73 frames in a transparent 1536 × 2288 PNG. The pack includes the sprite sheets in `assets/pets` and carrying previews in `assets/carry/gif`. The app selects the movement to play while dragging.

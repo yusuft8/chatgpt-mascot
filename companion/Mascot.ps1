@@ -43,7 +43,12 @@ $window.ContextMenu = $menu
 $script:atlas = $null
 $script:row = 0
 $script:frame = 0
-$script:celebrateUntil = [DateTime]::MinValue
+# Sprite rows: 0 idle, 1/2 carry right/left, 5 failed, 6 waiting, 7 working, 8 celebrate.
+$frameCounts = @{ 0 = 6; 1 = 8; 2 = 8; 5 = 8; 6 = 6; 7 = 6; 8 = 6 }
+$script:mode = 'idle'
+$script:modeUntil = [DateTime]::MinValue
+$script:burstRow = 8
+$script:burstUntil = [DateTime]::MinValue
 $script:lastX = 0
 $script:dragging = $false
 $script:dragStart = $null
@@ -107,18 +112,27 @@ $tick = {
     foreach ($file in @(Get-ChildItem -LiteralPath $eventRoot -Filter 'event-*.json' -File -ErrorAction SilentlyContinue | Sort-Object LastWriteTimeUtc)) {
         try {
             $event = Get-Content -LiteralPath $file.FullName -Raw | ConvertFrom-Json
-            if ($event.state -eq 'celebrate' -and ([DateTime]::UtcNow - $file.LastWriteTimeUtc).TotalSeconds -lt 10) {
-                $script:celebrateUntil = [DateTime]::UtcNow.AddSeconds(3)
-                $script:frame = 0
+            if (([DateTime]::UtcNow - $file.LastWriteTimeUtc).TotalSeconds -lt 10) {
+                switch ($event.state) {
+                    'working' { $script:mode = 'working'; $script:modeUntil = [DateTime]::UtcNow.AddMinutes(10) }
+                    'waiting' { $script:mode = 'waiting'; $script:modeUntil = [DateTime]::UtcNow.AddMinutes(10) }
+                    'idle' { $script:mode = 'idle' }
+                    'celebrate' { $script:mode = 'idle'; $script:burstRow = 8; $script:burstUntil = [DateTime]::UtcNow.AddSeconds(3); $script:frame = 0 }
+                    'failed' { $script:mode = 'idle'; $script:burstRow = 5; $script:burstUntil = [DateTime]::UtcNow.AddSeconds(3); $script:frame = 0 }
+                }
             }
             Remove-Item -LiteralPath $file.FullName -Force -ErrorAction SilentlyContinue
         } catch { }
     }
+    # A turn interrupted with Esc sends no Stop event, so working and waiting expire on their own.
+    if ($script:mode -ne 'idle' -and [DateTime]::UtcNow -ge $script:modeUntil) { $script:mode = 'idle' }
     if (-not $script:dragging) {
-        if ([DateTime]::UtcNow -lt $script:celebrateUntil) { $script:row = 8 }
+        if ([DateTime]::UtcNow -lt $script:burstUntil) { $script:row = $script:burstRow }
+        elseif ($script:mode -eq 'working') { $script:row = 7 }
+        elseif ($script:mode -eq 'waiting') { $script:row = 6 }
         else { $script:row = 0 }
     }
-    $count = if ($script:row -in @(1, 2)) { 8 } else { 6 }
+    $count = $frameCounts[$script:row]
     $script:frame = ($script:frame + 1) % $count
     $rect = New-Object Windows.Int32Rect ($script:frame * 192), ($script:row * 208), 192, 208
     $image.Source = New-Object Windows.Media.Imaging.CroppedBitmap $script:atlas, $rect
@@ -148,8 +162,15 @@ if ($SelfTest) {
     [IO.File]::WriteAllText($testEvent, '{"state":"celebrate"}')
     & $tick
     if ($script:row -ne 8 -or (Test-Path -LiteralPath $testEvent)) { throw 'Celebration event failed.' }
+    $script:burstUntil = [DateTime]::MinValue
+    foreach ($check in @(@('working', 7), @('waiting', 6), @('idle', 0), @('failed', 5))) {
+        $testEvent = Join-Path $eventRoot ('event-' + [Guid]::NewGuid().ToString('N') + '.json')
+        [IO.File]::WriteAllText($testEvent, ('{"state":"' + $check[0] + '"}'))
+        & $tick
+        if ($script:row -ne $check[1]) { throw "The $($check[0]) event did not play row $($check[1])." }
+    }
     $window.Close()
-    Write-Output 'PASS: window, character selection, both carry directions and celebration event'
+    Write-Output 'PASS: window, character selection, both carry directions and all Claude Code events'
     return
 }
 $window.Add_Closed({ $timer.Stop() })

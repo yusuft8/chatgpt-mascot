@@ -24,9 +24,15 @@ Toplu kurulum **Windows üzerinde Codex masaüstü uygulamasının Mini ve masko
 
 ## Windows'ta Claude Code
 
-Aynı ZIP'i ayıkladıktan sonra **Install-Claude.cmd** dosyasını çalıştır ve **Start-Mascot.cmd** ile maskotu aç. Kurulumdan sonra Claude Code'u yeniden başlat. Karaktere sağ tıklayarak başka birini seçebilir, sürükleyerek yerini değiştirebilirsin. Claude Code yanıtını bitirdiğinde maskot sevinir.
+Aynı ZIP'i ayıkladıktan sonra **Install-Claude.cmd** dosyasını çalıştır ve **Start-Mascot.cmd** ile maskotu aç. Kurulumdan sonra Claude Code'u yeniden başlat. Karaktere sağ tıklayarak başka birini seçebilir, sürükleyerek yerini değiştirebilirsin. Claude Code çalışırken maskot düşünme animasyonu oynatır, Claude izin beklediğinde ellerini birleştirip bekler, yanıt bittiğinde ise sevinir.
 
 Bu özellik ayrı bir masaüstü penceresi kullanır ve Claude Code kullanıcı ayarlarına olay bağlantıları ekler. Mevcut ayarlar korunur ve yedeklenir. Animasyonu görmek için maskot penceresi açık olmalıdır.
+
+## macOS'ta Claude Code
+
+Aynı ZIP'i ayıkladıktan sonra **Install-Claude-Mac.command** dosyasına çift tıkla (veya Terminal'de `bash Install-Claude-Mac.command` çalıştır). Kurulum maskotları yükler, Claude Code olay bağlantılarını ekler, `~/Applications` içine **Anime Mascot** uygulamasını derleyip açar. Kurulumdan sonra Claude Code'u yeniden başlat. Karakter seçmek için maskota sağ tıkla (veya Control ile tıkla), yerini değiştirmek için sürükle. Animasyonlar Windows ile aynıdır.
+
+Uygulama senin Mac'inde derlendiği için Apple Komut Satırı Araçları gerekir; eksikse kurulum bunları yüklemeyi önerir. macOS indirilen dosyayı engellerse dosyaya sağ tıklayıp **Aç** seçeneğini kullan. Mevcut Claude Code ayarları korunur ve yedeklenir.
 
 ## Windows'ta OpenCode
 

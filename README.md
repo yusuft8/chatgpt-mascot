@@ -24,9 +24,15 @@ The bundled installer targets **Windows and the Codex desktop Mini and pets feat
 
 ## Claude Code on Windows
 
-After extracting the same ZIP, run **Install-Claude.cmd**, then open **Start-Mascot.cmd**. Restart Claude Code after installation. Right-click the character to choose another one and drag it to move it. The mascot celebrates when Claude Code finishes a response.
+After extracting the same ZIP, run **Install-Claude.cmd**, then open **Start-Mascot.cmd**. Restart Claude Code after installation. Right-click the character to choose another one and drag it to move it. While Claude Code is working the mascot plays a thinking animation, it waits with folded hands when Claude needs your permission, and it celebrates when Claude Code finishes a response.
 
 This uses a separate desktop window and installs Claude Code hooks in your user settings. Existing settings are preserved and backed up. The mascot window must be open to show the animation.
+
+## Claude Code on macOS
+
+After extracting the same ZIP, double-click **Install-Claude-Mac.command** (or run `bash Install-Claude-Mac.command` in Terminal). It installs the mascots, adds the Claude Code hooks and builds the **Anime Mascot** app in `~/Applications`, then opens it. Restart Claude Code after installation. Right-click (or Control-click) the mascot to choose a character and drag it to move it. The animations are the same as on Windows.
+
+The app is built on your Mac, so the Apple Command Line Tools are required; the installer offers to install them if they are missing. If macOS blocks the downloaded file, right-click it and choose **Open**. Existing Claude Code settings are preserved and backed up.
 
 ## OpenCode on Windows
 

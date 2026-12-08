@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maskot seçici</title>
+<meta name="claude:search" content="Animasyonlu anime maskot seçici. 21 karakter arasından birini seçip sahnede bekleme, taşınma, el sallama, kutlama gibi sprite animasyonlarını izleyebilirsin; maskotu sürükleyince taşınma, tıklayınca kutlama animasyonu oynar. Masaüstü pet, sanal evcil hayvan, sprite sheet önizleyici.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sevimli, oyuncu ama derli toplu; bir oyunun karakter seçme ekranı
+   IDEA: anime oyunlarındaki karakter seçim ekranı: büyük sahne + portre ızgarası
+   PICTURE: maskot sahnede iki kat büyük, ışık halkası ve zemin gölgesiyle canlı oynuyor
+   COLOUR and TYPE: gece mavisi sahne, sakura pembesi vurgu, açık zemin; M PLUS Rounded 1c
+   LAYOUT: üstte sahne+kontroller yan yana (dar ekranda alt alta), altta 21 portrelik ızgara */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f6f3fb,#100e1c);--ink:light-dark(#1d1830,#f1eefb);--mute:light-dark(#5f5878,#aaa3c4);
+ --card:light-dark(#fff,#1b1830);--line:light-dark(#e2dcef,#2d2947);
+ --stage1:#2a2456;--stage2:#120f2b;--pink:#ff5d9e;--pinks:light-dark(#ffe1ed,#4a1d36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px)}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 22px;max-width:62ch}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.stage{position:relative;border-radius:26px;min-height:460px;overflow:hidden;
+ background:radial-gradient(60% 50% at 50% 42%,#4b3f97 0%,transparent 70%),linear-gradient(180deg,var(--stage1),var(--stage2));
+ display:flex;align-items:flex-end;justify-content:center;touch-action:none;user-select:none}
+.stage::before{content:"";position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(180deg,#1c1840,#0c0a1e);border-top:1px solid #ffffff1c}
+.stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 12% 18%,#fff8,transparent),radial-gradient(1.5px 1.5px at 78% 12%,#fff9,transparent),radial-gradient(2px 2px at 64% 30%,#fff6,transparent),radial-gradient(1.5px 1.5px at 30% 8%,#fff7,transparent),radial-gradient(1.5px 1.5px at 90% 40%,#fff5,transparent)}
+.shadow{position:absolute;bottom:13%;left:50%;width:200px;height:26px;margin-left:-100px;border-radius:50%;background:#00000066;filter:blur(4px);transition:transform .2s}
+#pet{position:relative;z-index:2;width:384px;height:416px;margin-bottom:6%;background-repeat:no-repeat;background-size:3072px 4576px;cursor:grab;transform:translateX(var(--dx,0px))}
+#pet.drag{cursor:grabbing}
+.label{position:absolute;top:16px;left:18px;z-index:3;color:#fff;font-weight:800;font-size:22px;line-height:1.1}
+.label small{display:block;font-weight:500;font-size:13px;color:#cfc8f3;margin-top:4px}
+.hint{position:absolute;top:18px;right:18px;z-index:3;color:#cfc8f3;font-size:13px;text-align:right;max-width:16ch}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#cfc8f3;z-index:1}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:20px 20px 16px;display:flex;flex-direction:column;gap:12px}
+.panel h2{font-size:17px;margin:0}
+.anims{display:flex;flex-wrap:wrap;gap:8px}
+.anims button,.speed button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.anims button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.anims button em{font-style:normal;font-size:12px;opacity:.75;margin-left:4px}
+button:focus-visible,.grid button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.row input[type=range]{flex:1;accent-color:var(--pink);min-width:120px;height:44px}
+.note{font-size:13px;color:var(--mute);margin:auto 0 0;border-top:1px dashed var(--line);padding-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px;margin-top:26px}
+.grid button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px 6px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .15s,border-color .15s}
+.grid button:hover{transform:translateY(-3px)}
+.grid button[aria-current=true]{border-color:var(--pink);background:var(--pinks)}
+.grid i{display:block;width:96px;height:104px;background-image:url(thumbs.webp);background-repeat:no-repeat}
+.grid span{font-size:13px;line-height:1.2;text-align:center;font-weight:500}
+@media(max-width:820px){.top{grid-template-columns:1fr}}
+@media(max-width:600px){#pet{width:288px;height:312px;background-size:2304px 3432px}.stage{min-height:380px}.shadow{width:150px;margin-left:-75px}.grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}.grid i{transform:scale(.85)}}
+@media(prefers-reduced-motion:reduce){.grid button{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Maskotunu seç, sahnede oynasın</h1>
+<p class="sub">ChatGPT için hazırladığın 21 maskotun aynı sprite dosyaları. Birini seç, hareketlerine bak. Maskotu sürükleyince taşınma, tıklayınca kutlama animasyonu oynar.</p>
+<div class="top">
+ <div class="stage" id="stage">
+  <div class="stars"></div>
+  <div class="load" id="load">Yükleniyor…</div>
+  <div class="label" id="name">Sora<small id="anim">Bekleme</small></div>
+  <div class="hint">Sürükle: taşı · Tıkla: kutla</div>
+  <div class="shadow" id="shadow"></div>
+  <div id="pet" role="img" aria-label="Animasyonlu maskot"></div>
+ </div>
+ <div class="panel">
+  <h2>Hareketler</h2>
+  <div class="anims" id="anims"></div>
+  <div class="row"><span>Hız</span><input type="range" id="speed" min="60" max="260" step="10" value="120" aria-label="Kare süresi (ms)"><output id="sv">120 ms</output></div>
+  <p class="note">Satır anlamları: bekleme, sağa/sola taşınma ve kutlama repodaki masaüstü uygulamasından alındı. “tahmin” yazanları karelere bakarak ben adlandırdım; yanlışsa düzeltirim.</p>
+ </div>
+</div>
+<div class="grid" id="grid" aria-label="Maskotlar"></div>
+</div>
+<script>
+{
+const PETS=[["sora","Sora"],["roxy","Roxy Migurdia"],["sylphiette","Sylphiette"],["eris","Eris Boreas Greyrat"],["chinatsu","Chinatsu Kano"],["umi","Umi Asanagi"],["yuu","Yuu Amami"],["suma","Suma"],["shinobu","Shinobu Kocho"],["kanao","Kanao Tsuyuri"],["nezuko","Nezuko Kamado"],["kanae","Kanae Kocho"],["makio","Makio"],["mitsuri","Mitsuri Kanroji"],["hinatsuru","Hinatsuru"],["yor","Yor Forger"],["nobara","Nobara Kugisaki"],["cha-hae-in","Cha Hae-in"],["hina","Hina Chono"],["maki","Maki Zenin (Awakened)"],["kaoruko","Kaoruko Waguri"]];
+const COUNTS=[6,8,8,4,5,8,6,6,6,8,8];
+const ANIMS=[[0,"Bekleme",0],[1,"Sağa taşınma",0],[2,"Sola taşınma",0],[8,"Kutlama",0],[3,"El sallama",1],[4,"Zıplama",1],[5,"Üzgün / hata",1],[6,"Bekliyor",1],[7,"Düşünme",1],[9,"Sağa bakma",1],[10,"Sola bakma",1]];
+const $=id=>document.getElementById(id);
+const pet=$("pet"),stage=$("stage");
+let slug="sora",row=0,base=0,frame=0,ms=120,timer=null,until=0,drag=null;
+const cell=()=>pet.clientWidth;
+function draw(){const w=cell(),h=w*208/192;pet.style.backgroundPosition=`${-frame*w}px ${-row*h}px`}
+function tick(){
+ if(until&&Date.now()>until){until=0;setRow(base,false)}
+ frame=(frame+1)%COUNTS[row];draw()}
+function loop(){clearInterval(timer);timer=setInterval(tick,ms)}
+function setRow(r,sel=true){if(r!==row){row=r;frame=0}if(sel)base=r;
+ const a=ANIMS.find(x=>x[0]===row);$("anim").textContent=a[1]+(a[2]?" (tahmin)":"");
+ for(const b of $("anims").children)b.setAttribute("aria-pressed",+b.dataset.r===row);draw()}
+function pick(s){
+ const p=PETS.find(x=>x[0]===s)||PETS[0];slug=p[0];
+ $("name").firstChild.textContent=p[1];$("load").style.display="grid";
+ const img=new Image();img.onload=()=>{$("load").style.display="none";pet.style.backgroundImage=`url(pets/${slug}.webp)`;draw()};img.src=`pets/${slug}.webp`;
+ for(const b of $("grid").children)b.setAttribute("aria-current",b.dataset.s===slug);
+ try{localStorage.setItem("mascot",slug)}catch(e){}
+ if(location.hash.slice(1)!==slug)history.replaceState(null,"","#"+slug)}
+$("anims").innerHTML=ANIMS.map(a=>`<button data-r="${a[0]}" aria-pressed="false">${a[1]}${a[2]?"<em>tahmin</em>":""}</button>`).join("");
+$("grid").innerHTML=PETS.map((p,i)=>`<button data-s="${p[0]}" aria-current="false"><i style="background-position:${-i*96}px 0"></i><span>${p[1]}</span></button>`).join("");
+$("anims").addEventListener("click",e=>{const b=e.target.closest("button");if(b){until=0;setRow(+b.dataset.r)}});
+$("grid").addEventListener("click",e=>{const b=e.target.closest("button");if(b){pick(b.dataset.s);stage.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"nearest"})}});
+$("speed").addEventListener("input",e=>{ms=+e.target.value;$("sv").textContent=ms+" ms";loop()});
+pet.addEventListener("pointerdown",e=>{pet.setPointerCapture(e.pointerId);drag={x0:e.clientX,last:e.clientX,dx:parseFloat(pet.style.getPropertyValue("--dx"))||0,moved:false};pet.classList.add("drag")});
+pet.addEventListener("pointermove",e=>{if(!drag)return;const d=e.clientX-drag.last;
+ if(Math.abs(e.clientX-drag.x0)>4)drag.moved=true;
+ if(d>0)setRow(1,false);else if(d<0)setRow(2,false);drag.last=e.clientX;
+ const lim=Math.max(0,(stage.clientWidth-cell())/2);const nx=Math.max(-lim,Math.min(lim,drag.dx+e.clientX-drag.x0));
+ pet.style.setProperty("--dx",nx+"px");$("shadow").style.transform=`translateX(${nx}px)`});
+function end(){if(!drag)return;const m=drag.moved;drag=null;pet.classList.remove("drag");
+ if(m)setRow(base,false);else{setRow(8,false);until=Date.now()+3000}}
+pet.addEventListener("pointerup",end);pet.addEventListener("pointercancel",end);
+addEventListener("resize",draw);
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h&&h!==slug)pick(h)});
+let start=location.hash.slice(1);if(!start){try{start=localStorage.getItem("mascot")}catch(e){}}
+pick(start||"sora");setRow(0);loop();
+}
+</script>
+</body>
+</html>

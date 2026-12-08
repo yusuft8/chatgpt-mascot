@@ -38,6 +38,10 @@ Kurulum, OpenCode 2 için yerel bir eklenti ekler ve Claude Code kurulumu ile ay
 
 Her maskot, saydam 1536 × 2288 PNG içinde 73 kare içerir. Sprite dosyaları paketin `assets/pets`, taşıma önizlemeleri `assets/carry/gif` klasöründedir. Sürükleme sırasında oynatılacak hareketi uygulama seçer.
 
+## Maskot seçici sayfası
+
+`docs/picker` klasöründe tüm maskotları önizleyen bir tarayıcı sayfası var: karakteri seç, her animasyon satırını oynat, sürükleyince taşınma, tıklayınca kutlama animasyonunu gör. GitHub Pages'te https://yusuft8.github.io/sora-chatgpt-pet/picker/ adresinde açılır. Oradaki `.webp` dosyaları `assets/pets` görsellerinin sıkıştırılmış kopyalarıdır.
+
 ## Proje hakkında
 
 Özgün ve anime esintili maskotlar içeren bağımsız bir hayran projesidir. Karakter adları ve tasarımları ilgili hak sahiplerine aittir. Sora özgün bir maskottur.

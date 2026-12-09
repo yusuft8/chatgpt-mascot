@@ -80,7 +80,7 @@ try {
         [IO.File]::WriteAllText((Join-Path $folder 'pet.json'), $metadata, $encoding)
     }
     Write-Host "Installed $($catalog.Count) mascots."
-    foreach ($file in @('Mascot.ps1', 'Claude-Event.ps1', 'Start-Mascot.cmd')) {
+    foreach ($file in @('Mascot.ps1', 'Claude-Event.ps1', 'Claude-Status.ps1', 'Start-Mascot.cmd')) {
         Copy-Item -LiteralPath (Join-Path $PSScriptRoot $file) -Destination $InstallPath -Force
     }
     [IO.Directory]::CreateDirectory((Join-Path $InstallPath 'sounds')) | Out-Null
@@ -145,6 +145,21 @@ try {
         }
         if ($property) { $property.Value = @($preserved) }
         elseif ($preserved.Count -gt 0) { $settings.hooks | Add-Member -NotePropertyName $eventName -NotePropertyValue @($preserved) }
+    }
+    # The status line feeds the usage bar under the mascot. A status line the user already had keeps showing.
+    $statusScript = (Join-Path $InstallPath 'Claude-Status.ps1').Replace('\', '/')
+    $statusCommand = "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File '" + $statusScript.Replace("'", "'\''") + "'"
+    $statusLine = $settings.PSObject.Properties['statusLine']
+    if ($statusLine -and $statusLine.Value -is [PSCustomObject]) {
+        $previous = [string]$statusLine.Value.command
+        if ($previous -and $previous.IndexOf($statusScript, [StringComparison]::OrdinalIgnoreCase) -lt 0) {
+            [IO.File]::WriteAllText((Join-Path $InstallPath 'statusline-previous.txt'), $previous, (New-Object Text.UTF8Encoding($false)))
+            Write-Host 'Your existing Claude Code status line is kept and still shown.'
+        }
+        $statusLine.Value | Add-Member -NotePropertyName type -NotePropertyValue 'command' -Force
+        $statusLine.Value | Add-Member -NotePropertyName command -NotePropertyValue $statusCommand -Force
+    } else {
+        $settings | Add-Member -NotePropertyName statusLine -NotePropertyValue ([PSCustomObject]@{ type = 'command'; command = $statusCommand; padding = 0 }) -Force
     }
     $temp = $SettingsPath + '.' + [Guid]::NewGuid().ToString('N') + '.tmp'
     [IO.File]::WriteAllText($temp, ($settings | ConvertTo-Json -Depth 100), (New-Object Text.UTF8Encoding($false)))

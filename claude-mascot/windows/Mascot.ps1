@@ -1,4 +1,4 @@
-# Claude Mascot for Windows: a floating mascot that follows what Claude Code is doing.
+﻿# Claude Mascot for Windows: a floating mascot that follows what Claude Code is doing.
 param(
     [string]$PetsRoot = (Join-Path $env:LOCALAPPDATA 'ClaudeMascot\pets'),
     [string]$EventRoot = (Join-Path $env:LOCALAPPDATA 'ClaudeMascot'),
@@ -15,11 +15,11 @@ if (-not $SelfTest) {
 }
 # Preferences (character, sound, always on top, position) survive restarts.
 $prefsPath = Join-Path $eventRoot 'prefs.json'
-$script:prefs = [PSCustomObject]@{ pet = $null; sound = $true; topmost = $true; left = $null; top = $null }
+$script:prefs = [PSCustomObject]@{ pet = $null; sound = $true; topmost = $true; usage = $true; left = $null; top = $null }
 if (-not $SelfTest -and (Test-Path -LiteralPath $prefsPath)) {
     try {
         $saved = Get-Content -LiteralPath $prefsPath -Raw | ConvertFrom-Json
-        foreach ($name in @('pet', 'sound', 'topmost', 'left', 'top')) {
+        foreach ($name in @('pet', 'sound', 'topmost', 'usage', 'left', 'top')) {
             if ($saved.PSObject.Properties[$name]) { $script:prefs.$name = $saved.$name }
         }
     } catch { }
@@ -76,14 +76,14 @@ if ($pets.Count -eq 0) {
 $window = New-Object Windows.Window
 $window.Title = 'Claude Mascot'
 $window.Width = 192
-$window.Height = 208
+$window.Height = 208 + 70
 $window.WindowStyle = 'None'
 $window.AllowsTransparency = $true
 $window.Background = [Windows.Media.Brushes]::Transparent
 $window.Topmost = [bool]$script:prefs.topmost
 $window.ShowInTaskbar = $true
 $window.Left = [Windows.SystemParameters]::WorkArea.Right - 210
-$window.Top = [Windows.SystemParameters]::WorkArea.Bottom - 230
+$window.Top = [Windows.SystemParameters]::WorkArea.Bottom - 300
 if ($null -ne $script:prefs.left -and $null -ne $script:prefs.top) {
     $window.Left = [double]$script:prefs.left
     $window.Top = [double]$script:prefs.top
@@ -100,7 +100,100 @@ function Keep-OnScreen {
 Keep-OnScreen
 $image = New-Object Windows.Controls.Image
 $image.Stretch = 'Fill'
-$window.Content = $image
+$image.Width = 192
+$image.Height = 208
+$layout = New-Object Windows.Controls.StackPanel
+$layout.Children.Add($image) | Out-Null
+$window.Content = $layout
+
+# Usage bar under the mascot, fed by the Claude Code status line (Claude-Status.ps1 writes usage.json).
+function New-Brush([byte]$a, [byte]$r, [byte]$g, [byte]$b) { New-Object Windows.Media.SolidColorBrush ([Windows.Media.Color]::FromArgb($a, $r, $g, $b)) }
+$usagePath = Join-Path $eventRoot 'usage.json'
+$usageBorder = New-Object Windows.Controls.Border
+$usageBorder.Margin = New-Object Windows.Thickness 8, 0, 8, 0
+$usageBorder.Padding = New-Object Windows.Thickness 8, 4, 8, 5
+$usageBorder.CornerRadius = New-Object Windows.CornerRadius 8
+$usageBorder.Background = New-Brush 220 38 36 33
+$usageBorder.Visibility = 'Collapsed'
+$usageStack = New-Object Windows.Controls.StackPanel
+$usageBorder.Child = $usageStack
+$layout.Children.Add($usageBorder) | Out-Null
+function New-UsageRow {
+    $panel = New-Object Windows.Controls.StackPanel
+    $panel.Margin = New-Object Windows.Thickness 0, 1, 0, 1
+    $text = New-Object Windows.Controls.TextBlock
+    $text.FontFamily = 'Segoe UI'
+    $text.FontSize = 10.5
+    $text.Foreground = New-Brush 255 245 240 232
+    $track = New-Object Windows.Controls.Border
+    $track.Width = 160
+    $track.Height = 4
+    $track.CornerRadius = New-Object Windows.CornerRadius 2
+    $track.Background = New-Brush 60 255 255 255
+    $fill = New-Object Windows.Controls.Border
+    $fill.Height = 4
+    $fill.HorizontalAlignment = 'Left'
+    $fill.CornerRadius = New-Object Windows.CornerRadius 2
+    $track.Child = $fill
+    $panel.Children.Add($text) | Out-Null
+    $panel.Children.Add($track) | Out-Null
+    $usageStack.Children.Add($panel) | Out-Null
+    @{ Panel = $panel; Text = $text; Track = $track; Fill = $fill }
+}
+$usageRows = @((New-UsageRow), (New-UsageRow), (New-UsageRow))
+function Set-UsageRow($row, $label, $percent) {
+    if (-not $label) { $row.Panel.Visibility = 'Collapsed'; return }
+    $row.Panel.Visibility = 'Visible'
+    $row.Text.Text = $label
+    if ($null -eq $percent) { $row.Track.Visibility = 'Collapsed'; return }
+    $row.Track.Visibility = 'Visible'
+    $value = [Math]::Min([Math]::Max([double]$percent, 0), 100)
+    $row.Fill.Width = 160 * $value / 100
+    $row.Fill.Background = if ($value -ge 90) { New-Brush 255 229 72 77 } elseif ($value -ge 70) { New-Brush 255 240 180 41 } else { New-Brush 255 217 119 87 }
+}
+function Format-Tokens($count) {
+    if ($count -ge 1000000) { return ('{0:0.#}M' -f ($count / 1000000)) }
+    if ($count -ge 1000) { return ('{0:0}k' -f ($count / 1000)) }
+    return [string]$count
+}
+function Format-Reset($epoch, [string]$format) {
+    if (-not $epoch) { return '' }
+    try { return ' · sıfırlanma ' + [DateTimeOffset]::FromUnixTimeSeconds([long]$epoch).LocalDateTime.ToString($format) } catch { return '' }
+}
+$script:usageStamp = [DateTime]::MinValue
+function Update-Usage {
+    if (-not $script:prefs.usage -or -not (Test-Path -LiteralPath $usagePath)) { $usageBorder.Visibility = 'Collapsed'; return }
+    $stamp = (Get-Item -LiteralPath $usagePath).LastWriteTimeUtc
+    # Usage from a session that ended long ago is not shown.
+    if (([DateTime]::UtcNow - $stamp).TotalHours -gt 12) { $usageBorder.Visibility = 'Collapsed'; return }
+    if ($stamp -eq $script:usageStamp -and $usageBorder.Visibility -eq 'Visible') { return }
+    try { $data = Get-Content -LiteralPath $usagePath -Raw -Encoding UTF8 | ConvertFrom-Json } catch { return }
+    $script:usageStamp = $stamp
+    $context = $data.context_window
+    $contextLabel = $null
+    if ($null -ne $context.used_percentage) {
+        $contextLabel = 'Bağlam %' + [Math]::Round([double]$context.used_percentage)
+        if ($context.total_input_tokens -and $context.context_window_size) {
+            $contextLabel += ' · ' + (Format-Tokens $context.total_input_tokens) + ' / ' + (Format-Tokens $context.context_window_size)
+        }
+    }
+    Set-UsageRow $usageRows[0] $contextLabel $context.used_percentage
+    $five = $data.rate_limits.five_hour
+    $week = $data.rate_limits.seven_day
+    if ($null -ne $five.used_percentage -or $null -ne $week.used_percentage) {
+        $fiveLabel = if ($null -ne $five.used_percentage) { '5 saat %' + [Math]::Round([double]$five.used_percentage) + (Format-Reset $five.resets_at 'HH:mm') }
+        $weekLabel = if ($null -ne $week.used_percentage) { 'Hafta %' + [Math]::Round([double]$week.used_percentage) + (Format-Reset $week.resets_at 'ddd HH:mm') }
+        Set-UsageRow $usageRows[1] $fiveLabel $five.used_percentage
+        Set-UsageRow $usageRows[2] $weekLabel $week.used_percentage
+    } else {
+        # API key and other plans have no plan limits; the session cost is shown instead.
+        $costLabel = if ($null -ne $data.cost.total_cost_usd) { 'Oturum maliyeti $' + ('{0:0.00}' -f [double]$data.cost.total_cost_usd) }
+        Set-UsageRow $usageRows[1] $costLabel $null
+        Set-UsageRow $usageRows[2] $null $null
+    }
+    $anyRow = @($usageRows | Where-Object { $_.Panel.Visibility -eq 'Visible' }).Count -gt 0
+    $usageBorder.Visibility = if ($anyRow) { 'Visible' } else { 'Collapsed' }
+}
 $menu = New-Object Windows.Controls.ContextMenu
 $window.ContextMenu = $menu
 $script:atlas = $null
@@ -143,11 +236,17 @@ $soundItem.IsChecked = [bool]$script:prefs.sound
 $soundItem.Add_Click({ $script:prefs.sound = $soundItem.IsChecked; Save-Prefs; Play-Sound 'celebrate' })
 $menu.Items.Add($soundItem) | Out-Null
 $topItem = New-Object Windows.Controls.MenuItem
-$topItem.Header = 'Always on top / Hep ustte'
+$topItem.Header = 'Always on top / Hep üstte'
 $topItem.IsCheckable = $true
 $topItem.IsChecked = [bool]$script:prefs.topmost
 $topItem.Add_Click({ $script:prefs.topmost = $topItem.IsChecked; $window.Topmost = $topItem.IsChecked; Save-Prefs })
 $menu.Items.Add($topItem) | Out-Null
+$usageItem = New-Object Windows.Controls.MenuItem
+$usageItem.Header = 'Usage bar / Kullanım çubuğu'
+$usageItem.IsCheckable = $true
+$usageItem.IsChecked = [bool]$script:prefs.usage
+$usageItem.Add_Click({ $script:prefs.usage = $usageItem.IsChecked; $script:usageStamp = [DateTime]::MinValue; Update-Usage; Save-Prefs })
+$menu.Items.Add($usageItem) | Out-Null
 $menu.Items.Add((New-Object Windows.Controls.Separator)) | Out-Null
 $close = New-Object Windows.Controls.MenuItem
 $close.Header = 'Close / Kapat'
@@ -210,6 +309,7 @@ $tick = {
         $window.Topmost = $false
         $window.Topmost = $true
     }
+    if ($script:ticks % 8 -eq 1) { Update-Usage }
     # A turn interrupted with Esc sends no Stop event, so working and waiting expire on their own.
     if ($script:mode -ne 'idle' -and [DateTime]::UtcNow -ge $script:modeUntil) { $script:mode = 'idle' }
     if (-not $script:dragging) {
@@ -255,8 +355,16 @@ if ($SelfTest) {
         & $tick
         if ($script:row -ne $check[1]) { throw "The $($check[0]) event did not play row $($check[1])." }
     }
+    $sample = '{"context_window":{"used_percentage":42,"total_input_tokens":84000,"context_window_size":200000},' +
+        '"rate_limits":{"five_hour":{"used_percentage":75,"resets_at":1738425600},"seven_day":{"used_percentage":20}}}'
+    [IO.File]::WriteAllText($usagePath, $sample)
+    Update-Usage
+    if ($usageBorder.Visibility -ne 'Visible' -or $usageRows[0].Fill.Width -ne 67.2 -or $usageRows[1].Text.Text -notlike '5 saat %75*') {
+        throw 'Usage bar did not show the status line data.'
+    }
+    Remove-Item -LiteralPath $usagePath -Force
     $window.Close()
-    Write-Output 'PASS: window, character selection, both carry directions and all Claude Code events'
+    Write-Output 'PASS: window, character selection, both carry directions, all Claude Code events and the usage bar'
     return
 }
 $window.Add_Closed({ $timer.Stop(); Save-Prefs })

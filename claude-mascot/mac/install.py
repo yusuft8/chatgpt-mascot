@@ -65,7 +65,7 @@ def install_pets(repo: Path, destination: Path) -> int:
     return len(catalog)
 
 
-def install_hooks(settings_path: Path, script: Path) -> None:
+def install_hooks(settings_path: Path, script: Path, status_script: Path) -> None:
     settings_path.parent.mkdir(parents=True, exist_ok=True)
     if settings_path.exists():
         settings = json.loads(settings_path.read_text(encoding="utf-8") or "{}")
@@ -98,6 +98,17 @@ def install_hooks(settings_path: Path, script: Path) -> None:
             hook = {"type": "command", "command": f"{quoted} {state}", "timeout": 5, "async": True}
             preserved.append({"matcher": matcher, "hooks": [hook]} if matcher else {"hooks": [hook]})
         hooks[event] = preserved
+    # The status line feeds the usage bar under the mascot. A status line the user already had keeps showing.
+    status_command = f"/usr/bin/python3 -I {shlex.quote(str(status_script))}"
+    status_line = settings.get("statusLine")
+    if isinstance(status_line, dict):
+        previous = str(status_line.get("command") or "")
+        if previous and str(status_script) not in previous:
+            (status_script.parent / "statusline-previous.txt").write_text(previous, encoding="utf-8")
+            print("Your existing Claude Code status line is kept and still shown.")
+        status_line.update({"type": "command", "command": status_command})
+    else:
+        settings["statusLine"] = {"type": "command", "command": status_command, "padding": 0}
     atomic_write(settings_path, (json.dumps(settings, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
 
 
@@ -115,7 +126,9 @@ def main() -> None:
     shutil.copyfile(args.repo / "claude-mascot" / "mac" / "claude-event.sh", script)
     (args.support / "sounds").mkdir(exist_ok=True)
     script.chmod(script.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
-    install_hooks(args.settings, script)
+    status_script = args.support / "claude-status.py"
+    shutil.copyfile(args.repo / "claude-mascot" / "mac" / "claude-status.py", status_script)
+    install_hooks(args.settings, script, status_script)
     print(f"Claude Code hooks added to {args.settings}")
 
 

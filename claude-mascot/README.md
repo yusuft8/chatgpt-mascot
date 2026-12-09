@@ -12,6 +12,12 @@ A desktop mascot made for **Claude Code**, separate from the ChatGPT / Codex pet
 | The request fails (API error) | Sad animation, plays a sound |
 | Claude is idle | Idle animation |
 
+## Usage bar
+
+Under the mascot a small bar shows the **context** used in the current Claude Code conversation (tokens) and, on Pro, Max and other claude.ai plans, how much of the **5-hour** and **weekly** usage limits is used and when they reset. With an API key there are no plan limits, so the session cost is shown instead. The data comes from the Claude Code status line, so it updates while you use Claude Code in the terminal; usage in claude.ai chats is not included. If you already had a status line, it keeps showing. Turn the bar off with **Usage bar** in the right-click menu.
+
+## Menu
+
 Right-click the mascot to choose a character, turn **Sound** on or off and turn **Always on top** on or off. Drag it to move it; it remembers the character and the position and comes back on screen if a display is disconnected. To use your own sounds, put `celebrate`, `waiting` or `failed` sound files in the `sounds` folder of the install folder (`.wav` on Windows; `.wav`, `.aiff`, `.mp3` or `.m4a` on macOS).
 
 ## Windows
@@ -38,6 +44,7 @@ The app is built on your Mac, so the Apple Command Line Tools are needed; the in
 
 - Claude çalışırken düşünür, izin isterken ellerini birleştirip bekler ve ses çalar, iş bitince sevinir ve ses çalar, hata olursa üzülür.
 - Sağ tıklayıp karakter seçebilir, **Ses** ve **Hep üstte** seçeneklerini açıp kapatabilirsin. Sürükleyerek taşıyabilirsin; karakteri ve yeri hatırlar, ekran çıkarılırsa geri gelir.
+- Altındaki **kullanım çubuğu** Claude Code konuşmasının bağlam doluluğunu (token) ve Pro/Max planlarında 5 saatlik ve haftalık limitin yüzdesini, ne zaman sıfırlanacağını gösterir. API anahtarıyla kullanıyorsan limit yerine oturum maliyetini gösterir. Veri Claude Code'un durum satırından gelir; claude.ai sohbetlerindeki kullanım dahil değildir. Önceden bir durum satırın varsa o da görünmeye devam eder. Sağ tık menüsündeki **Kullanım çubuğu** ile kapatabilirsin.
 - Kendi seslerin için kurulum klasöründeki `sounds` klasörüne `celebrate`, `waiting` veya `failed` adlı ses dosyaları koy.
 
 **Windows:** ZIP'i ayıkla, `claude-mascot\Install-Windows.cmd` dosyasını çalıştır, Claude Code'u yeniden başlat ve masaüstündeki **Claude Mascot** kısayolunu aç. Kurulum `ClaudeMascot.exe` dosyasını Windows'taki C# derleyicisiyle oluşturur.

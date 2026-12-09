@@ -167,9 +167,93 @@ final class PetView: NSView {
     }
 }
 
+// Usage bar under the mascot, fed by the Claude Code status line (claude-status.py writes usage.json).
+let usageHeight: CGFloat = 70
+final class UsageView: NSView {
+    var rows: [(String, Double?)] = [] { didSet { needsDisplay = true } }
+    override var isFlipped: Bool { true }
+
+    override func draw(_ dirtyRect: NSRect) {
+        guard !rows.isEmpty else { return }
+        let rowHeight: CGFloat = 19
+        let box = NSRect(x: 8, y: 0, width: bounds.width - 16, height: CGFloat(rows.count) * rowHeight + 8)
+        NSColor(calibratedRed: 0.15, green: 0.14, blue: 0.13, alpha: 0.86).setFill()
+        NSBezierPath(roundedRect: box, xRadius: 8, yRadius: 8).fill()
+        let attributes: [NSAttributedString.Key: Any] = [
+            .font: NSFont.systemFont(ofSize: 10.5),
+            .foregroundColor: NSColor(calibratedWhite: 0.96, alpha: 1),
+        ]
+        for (index, row) in rows.enumerated() {
+            let y = 3 + CGFloat(index) * rowHeight
+            (row.0 as NSString).draw(at: NSPoint(x: 16, y: y), withAttributes: attributes)
+            guard let percent = row.1 else { continue }
+            let track = NSRect(x: 16, y: y + 14, width: bounds.width - 32, height: 4)
+            NSColor(calibratedWhite: 1, alpha: 0.24).setFill()
+            NSBezierPath(roundedRect: track, xRadius: 2, yRadius: 2).fill()
+            let value = min(max(percent, 0), 100)
+            let color = value >= 90 ? NSColor(calibratedRed: 0.90, green: 0.28, blue: 0.30, alpha: 1)
+                : value >= 70 ? NSColor(calibratedRed: 0.94, green: 0.71, blue: 0.16, alpha: 1)
+                : NSColor(calibratedRed: 0.85, green: 0.47, blue: 0.34, alpha: 1)
+            color.setFill()
+            var filled = track
+            filled.size.width = track.width * CGFloat(value) / 100
+            NSBezierPath(roundedRect: filled, xRadius: 2, yRadius: 2).fill()
+        }
+    }
+}
+
+func formatTokens(_ count: Double) -> String {
+    if count >= 1_000_000 { return String(format: "%.1fM", count / 1_000_000) }
+    if count >= 1000 { return String(format: "%.0fk", count / 1000) }
+    return String(format: "%.0f", count)
+}
+
+func formatReset(_ epoch: Any?, _ format: String) -> String {
+    guard let seconds = (epoch as? NSNumber)?.doubleValue else { return "" }
+    let formatter = DateFormatter()
+    formatter.dateFormat = format
+    return " · sıfırlanma " + formatter.string(from: Date(timeIntervalSince1970: seconds))
+}
+
+func readUsage() -> [(String, Double?)] {
+    let url = eventRoot.appendingPathComponent("usage.json")
+    guard defaults.bool(forKey: "usage"),
+          let modified = (try? url.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate,
+          Date().timeIntervalSince(modified) < 12 * 3600, // usage from a session that ended long ago is not shown
+          let data = try? Data(contentsOf: url),
+          let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else { return [] }
+    var rows: [(String, Double?)] = []
+    let context = json["context_window"] as? [String: Any] ?? [:]
+    if let used = (context["used_percentage"] as? NSNumber)?.doubleValue {
+        var label = "Bağlam %\(Int(used.rounded()))"
+        if let tokens = (context["total_input_tokens"] as? NSNumber)?.doubleValue,
+           let size = (context["context_window_size"] as? NSNumber)?.doubleValue, tokens > 0, size > 0 {
+            label += " · \(formatTokens(tokens)) / \(formatTokens(size))"
+        }
+        rows.append((label, used))
+    }
+    let limits = json["rate_limits"] as? [String: Any] ?? [:]
+    let five = limits["five_hour"] as? [String: Any] ?? [:]
+    let week = limits["seven_day"] as? [String: Any] ?? [:]
+    if let used = (five["used_percentage"] as? NSNumber)?.doubleValue {
+        rows.append(("5 saat %\(Int(used.rounded()))" + formatReset(five["resets_at"], "HH:mm"), used))
+    }
+    if let used = (week["used_percentage"] as? NSNumber)?.doubleValue {
+        rows.append(("Hafta %\(Int(used.rounded()))" + formatReset(week["resets_at"], "EEE HH:mm"), used))
+    }
+    // API key and other plans have no plan limits; the session cost is shown instead.
+    if five.isEmpty && week.isEmpty,
+       let cost = ((json["cost"] as? [String: Any])?["total_cost_usd"] as? NSNumber)?.doubleValue {
+        rows.append((String(format: "Oturum maliyeti $%.2f", cost), nil))
+    }
+    return rows
+}
+
 final class AppDelegate: NSObject, NSApplicationDelegate {
     var window: PetWindow!
     var view: PetView!
+    var usageView: UsageView!
+    var ticks = 0
     var timer: Timer?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -185,7 +269,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
         let screen = NSScreen.main?.visibleFrame ?? NSRect(x: 0, y: 0, width: 800, height: 600)
-        let frame = NSRect(x: screen.maxX - 210, y: screen.minY + 22, width: CGFloat(cellWidth), height: CGFloat(cellHeight))
+        let frame = NSRect(x: screen.maxX - 210, y: screen.minY + 22, width: CGFloat(cellWidth), height: CGFloat(cellHeight) + usageHeight)
         window = PetWindow(contentRect: frame, styleMask: [.borderless], backing: .buffered, defer: false)
         window.isOpaque = false
         window.backgroundColor = .clear
@@ -197,8 +281,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                                                name: NSApplication.didChangeScreenParametersNotification, object: nil)
         window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
         window.isReleasedWhenClosed = false
-        view = PetView(frame: NSRect(origin: .zero, size: frame.size))
-        window.contentView = view
+        let container = NSView(frame: NSRect(origin: .zero, size: frame.size))
+        view = PetView(frame: NSRect(x: 0, y: usageHeight, width: CGFloat(cellWidth), height: CGFloat(cellHeight)))
+        usageView = UsageView(frame: NSRect(x: 0, y: 0, width: CGFloat(cellWidth), height: usageHeight))
+        container.addSubview(view)
+        container.addSubview(usageView)
+        window.contentView = container
 
         let menu = NSMenu()
         for pet in pets {
@@ -216,6 +304,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         top.target = self
         top.state = defaults.bool(forKey: "topmost") ? .on : .off
         menu.addItem(top)
+        let usage = NSMenuItem(title: "Usage bar / Kullanım çubuğu", action: #selector(toggleUsage(_:)), keyEquivalent: "")
+        usage.target = self
+        usage.state = defaults.bool(forKey: "usage") ? .on : .off
+        menu.addItem(usage)
         menu.addItem(.separator())
         let quit = NSMenuItem(title: "Quit / Kapat", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         menu.addItem(quit)
@@ -231,7 +323,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         self.timer = timer
     }
 
-    @objc func onTick() { view.tick() }
+    @objc func onTick() {
+        view.tick()
+        ticks += 1
+        if ticks % 8 == 1 { usageView.rows = readUsage() }
+    }
+
+    @objc func toggleUsage(_ sender: NSMenuItem) {
+        defaults.set(sender.state != .on, forKey: "usage")
+        sender.state = defaults.bool(forKey: "usage") ? .on : .off
+        usageView.rows = readUsage()
+    }
 
     @objc func screensChanged() { keepOnScreen(window) }
 
@@ -255,7 +357,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
 }
 
-defaults.register(defaults: ["sound": true, "topmost": true])
+defaults.register(defaults: ["sound": true, "topmost": true, "usage": true])
 let app = NSApplication.shared
 let delegate = AppDelegate()
 app.delegate = delegate

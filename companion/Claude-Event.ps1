@@ -1,4 +1,4 @@
-param([Parameter(Mandatory = $true)][ValidateSet('idle', 'working', 'waiting', 'celebrate', 'failed')][string]$State)
+param([Parameter(Mandatory = $true)][ValidateSet('working', 'celebrate')][string]$State)
 
 # Hooks must never block Claude if the companion is unavailable.
 try {

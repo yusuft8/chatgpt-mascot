@@ -23,16 +23,7 @@ try {
     if ($settings.hooks -isnot [PSCustomObject]) { throw 'Claude hooks must be a JSON object.' }
     $scriptPath = (Join-Path $CompanionPath 'Claude-Event.ps1').Replace('\', '/')
     $quotedPath = "'" + $scriptPath.Replace("'", "'\''") + "'"
-    # Each Claude Code event is mapped to a mascot animation. Async hooks never slow Claude down.
-    $mappings = @(
-        @{ Event = 'UserPromptSubmit'; State = 'working' },
-        @{ Event = 'PostToolUse'; State = 'working' },
-        @{ Event = 'Notification'; Matcher = 'permission_prompt'; State = 'waiting' },
-        @{ Event = 'Notification'; Matcher = 'idle_prompt'; State = 'idle' },
-        @{ Event = 'Stop'; State = 'celebrate' },
-        @{ Event = 'StopFailure'; State = 'failed' }
-    )
-    foreach ($eventName in @('UserPromptSubmit', 'PostToolUse', 'Notification', 'Stop', 'StopFailure')) {
+    foreach ($eventName in @('UserPromptSubmit', 'Stop')) {
         $property = $settings.hooks.PSObject.Properties[$eventName]
         $existing = if ($property) { @($property.Value) } else { @() }
         $preserved = @()
@@ -45,12 +36,9 @@ try {
             $group.hooks = @($group.hooks | Where-Object { $_ -notin $ours })
             if ($group.hooks.Count -gt 0) { $preserved += $group }
         }
-        foreach ($mapping in @($mappings | Where-Object { $_.Event -eq $eventName })) {
-            $command = "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $quotedPath -State $($mapping.State)"
-            $hook = [PSCustomObject]@{ type = 'command'; command = $command; timeout = 5; async = $true }
-            $group = [PSCustomObject]@{ hooks = @($hook) }
-            if ($mapping.Matcher) { $group = [PSCustomObject]@{ matcher = $mapping.Matcher; hooks = @($hook) } }
-            $preserved += $group
+        if ($eventName -eq 'Stop') {
+            $command = "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $quotedPath -State celebrate"
+            $preserved += [PSCustomObject]@{ hooks = @([PSCustomObject]@{ type = 'command'; command = $command; timeout = 5 }) }
         }
         if ($property) { $property.Value = @($preserved) }
         elseif ($preserved.Count -gt 0) { $settings.hooks | Add-Member -NotePropertyName $eventName -NotePropertyValue @($preserved) }

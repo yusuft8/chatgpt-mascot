@@ -1,7 +1,7 @@
-"""Install the mascots and the Claude Code hooks on macOS.
+"""Install the mascots and the Claude Code hooks for Claude Mascot on macOS.
 
-Called by Install-Claude-Mac.command. Copies every sprite sheet into the Codex pets
-folder, copies claude-event.sh next to the companion app, and adds the hooks to
+Called by Install-Mac.command. Copies every sprite sheet into the Claude Mascot
+folder, copies claude-event.sh there, and adds the hooks to
 ~/.claude/settings.json while keeping (and backing up) the user's other settings.
 """
 
@@ -18,8 +18,7 @@ import uuid
 from pathlib import Path
 
 HOME = Path.home()
-DEFAULT_PETS = Path(os.environ["CODEX_HOME"]) / "pets" if os.environ.get("CODEX_HOME") else HOME / ".codex" / "pets"
-DEFAULT_SUPPORT = HOME / "Library" / "Application Support" / "AnimeMascot"
+DEFAULT_SUPPORT = HOME / "Library" / "Application Support" / "ClaudeMascot"
 DEFAULT_SETTINGS = HOME / ".claude" / "settings.json"
 
 # Each Claude Code event is mapped to a mascot animation. Async hooks never slow Claude down.
@@ -55,21 +54,14 @@ def install_pets(repo: Path, destination: Path) -> int:
         header = (repo / "assets" / "pets" / f"{slug}.png").read_bytes()[:24]
         if header[:8] != b"\x89PNG\r\n\x1a\n" or struct.unpack(">II", header[16:24]) != (1536, 2288):
             raise SystemExit(f"Invalid sprite sheet for {pet['name']}. Download and extract the complete ZIP again.")
-    backup_root = destination.parent / "pet-backups" / stamp()
     for pet in catalog:
         folder = destination / pet["slug"]
         folder.mkdir(parents=True, exist_ok=True)
         sprite, manifest = folder / "spritesheet.png", folder / "pet.json"
-        for existing in (sprite, manifest):
-            if existing.exists():
-                (backup_root / pet["slug"]).mkdir(parents=True, exist_ok=True)
-                shutil.copy2(existing, backup_root / pet["slug"] / existing.name)
         atomic_write(sprite, (repo / "assets" / "pets" / f"{pet['slug']}.png").read_bytes())
-        metadata = {"displayName": pet["name"], "spriteVersionNumber": 2, "spritesheetPath": "spritesheet.png"}
+        metadata = {"displayName": pet["name"], "spritesheetPath": "spritesheet.png"}
         atomic_write(manifest, json.dumps(metadata, indent=2).encode("utf-8"))
         print(f"Installed {pet['name']}")
-    if backup_root.exists():
-        print(f"Previous versions saved in {backup_root}")
     return len(catalog)
 
 
@@ -79,7 +71,7 @@ def install_hooks(settings_path: Path, script: Path) -> None:
         settings = json.loads(settings_path.read_text(encoding="utf-8") or "{}")
         if not isinstance(settings, dict):
             raise SystemExit("Claude settings must be a JSON object.")
-        shutil.copy2(settings_path, settings_path.with_name(f"{settings_path.name}.anime-mascot-backup-{stamp()}"))
+        shutil.copy2(settings_path, settings_path.with_name(f"{settings_path.name}.claude-mascot-backup-{stamp()}"))
     else:
         settings = {}
     hooks = settings.setdefault("hooks", {})
@@ -112,16 +104,16 @@ def install_hooks(settings_path: Path, script: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("repo", type=Path)
-    parser.add_argument("--pets", type=Path, default=DEFAULT_PETS)
     parser.add_argument("--support", type=Path, default=DEFAULT_SUPPORT)
     parser.add_argument("--settings", type=Path, default=DEFAULT_SETTINGS)
     args = parser.parse_args()
 
-    count = install_pets(args.repo, args.pets)
+    count = install_pets(args.repo, args.support / "pets")
     print(f"\nInstalled all {count} mascots.")
     args.support.mkdir(parents=True, exist_ok=True)
     script = args.support / "claude-event.sh"
-    shutil.copyfile(args.repo / "companion" / "mac" / "claude-event.sh", script)
+    shutil.copyfile(args.repo / "claude-mascot" / "mac" / "claude-event.sh", script)
+    (args.support / "sounds").mkdir(exist_ok=True)
     script.chmod(script.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
     install_hooks(args.settings, script)
     print(f"Claude Code hooks added to {args.settings}")

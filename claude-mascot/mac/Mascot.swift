@@ -1,4 +1,4 @@
-// Anime Mascot for macOS: a small floating window that plays the mascot sprite sheets
+// Claude Mascot for macOS: a small floating window that plays the mascot sprite sheets
 // and reacts to Claude Code hook events written by claude-event.sh.
 import AppKit
 import ImageIO
@@ -15,18 +15,37 @@ struct Pet {
 
 let fileManager = FileManager.default
 let environment = ProcessInfo.processInfo.environment
-let petsRoot: URL = {
-    if let codexHome = environment["CODEX_HOME"], !codexHome.isEmpty {
-        return URL(fileURLWithPath: codexHome).appendingPathComponent("pets")
-    }
-    return fileManager.homeDirectoryForCurrentUser.appendingPathComponent(".codex/pets")
-}()
 let eventRoot: URL = {
-    if let custom = environment["ANIME_MASCOT_EVENTS"], !custom.isEmpty {
+    if let custom = environment["CLAUDE_MASCOT_HOME"], !custom.isEmpty {
         return URL(fileURLWithPath: custom)
     }
-    return fileManager.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/AnimeMascot")
+    return fileManager.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/ClaudeMascot")
 }()
+let petsRoot = eventRoot.appendingPathComponent("pets")
+let defaults = UserDefaults.standard
+
+// Sounds: put celebrate, waiting or failed (.wav, .aiff, .mp3 or .m4a) in the sounds folder to use your own.
+let systemSounds = ["celebrate": "Glass", "waiting": "Submarine", "failed": "Basso"]
+var lastSound = Date.distantPast
+var currentSound: NSSound?
+@MainActor func playSound(_ state: String) {
+    guard defaults.bool(forKey: "sound"), Date().timeIntervalSince(lastSound) > 1 else { return }
+    lastSound = Date()
+    let folder = eventRoot.appendingPathComponent("sounds")
+    let custom = ["wav", "aiff", "mp3", "m4a"].map { folder.appendingPathComponent("\(state).\($0)") }
+        .first { fileManager.fileExists(atPath: $0.path) }
+    let sound = custom.flatMap { NSSound(contentsOf: $0, byReference: true) } ?? systemSounds[state].flatMap { NSSound(named: $0) }
+    currentSound = sound
+    sound?.play()
+}
+
+// Brings the window back if it ended up off screen, for example after a display was disconnected.
+@MainActor func keepOnScreen(_ window: NSWindow) {
+    let frame = window.frame
+    if NSScreen.screens.contains(where: { $0.visibleFrame.intersects(frame.insetBy(dx: 40, dy: 40)) }) { return }
+    let screen = NSScreen.main?.visibleFrame ?? NSRect(x: 0, y: 0, width: 800, height: 600)
+    window.setFrameOrigin(NSPoint(x: screen.maxX - 210, y: screen.minY + 22))
+}
 
 func loadPets() -> [Pet] {
     let folders = (try? fileManager.contentsOfDirectory(at: petsRoot, includingPropertiesForKeys: nil)) ?? []
@@ -88,6 +107,10 @@ final class PetView: NSView {
     override func mouseUp(with event: NSEvent) {
         dragging = false
         row = 0
+        if let window = window {
+            keepOnScreen(window)
+            defaults.set(NSStringFromPoint(window.frame.origin), forKey: "origin")
+        }
     }
 
     func setPet(_ pet: Pet) {
@@ -95,17 +118,17 @@ final class PetView: NSView {
               let image = CGImageSourceCreateImageAtIndex(source, 0, nil) else { return }
         atlas = image
         frameIndex = 0
-        UserDefaults.standard.set(pet.name, forKey: "pet")
+        defaults.set(pet.name, forKey: "pet")
     }
 
     func handle(state: String) {
         let now = Date()
         switch state {
         case "working": mode = "working"; modeUntil = now.addingTimeInterval(600)
-        case "waiting": mode = "waiting"; modeUntil = now.addingTimeInterval(600)
+        case "waiting": mode = "waiting"; modeUntil = now.addingTimeInterval(600); playSound("waiting")
         case "idle": mode = "idle"
-        case "celebrate": mode = "idle"; burstRow = 8; burstUntil = now.addingTimeInterval(3); frameIndex = 0
-        case "failed": mode = "idle"; burstRow = 5; burstUntil = now.addingTimeInterval(3); frameIndex = 0
+        case "celebrate": mode = "idle"; burstRow = 8; burstUntil = now.addingTimeInterval(3); frameIndex = 0; playSound("celebrate")
+        case "failed": mode = "idle"; burstRow = 5; burstUntil = now.addingTimeInterval(3); frameIndex = 0; playSound("failed")
         default: break
         }
     }
@@ -154,8 +177,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let pets = loadPets()
         if pets.isEmpty {
             let alert = NSAlert()
-            alert.messageText = "Run Install-Claude-Mac.command first to install the mascots."
-            alert.informativeText = "Önce Install-Claude-Mac.command ile maskotları kur."
+            alert.messageText = "Run Install-Mac.command in the claude-mascot folder first."
+            alert.informativeText = "Önce claude-mascot klasöründeki Install-Mac.command dosyasını çalıştır."
             NSApp.activate(ignoringOtherApps: true)
             alert.runModal()
             NSApp.terminate(nil)
@@ -167,7 +190,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         window.isOpaque = false
         window.backgroundColor = .clear
         window.hasShadow = false
-        window.level = .floating
+        window.level = defaults.bool(forKey: "topmost") ? .floating : .normal
+        if let saved = defaults.string(forKey: "origin") { window.setFrameOrigin(NSPointFromString(saved)) }
+        keepOnScreen(window)
+        NotificationCenter.default.addObserver(self, selector: #selector(screensChanged),
+                                               name: NSApplication.didChangeScreenParametersNotification, object: nil)
         window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
         window.isReleasedWhenClosed = false
         view = PetView(frame: NSRect(origin: .zero, size: frame.size))
@@ -181,11 +208,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             menu.addItem(item)
         }
         menu.addItem(.separator())
+        let sound = NSMenuItem(title: "Sound / Ses", action: #selector(toggleSound(_:)), keyEquivalent: "")
+        sound.target = self
+        sound.state = defaults.bool(forKey: "sound") ? .on : .off
+        menu.addItem(sound)
+        let top = NSMenuItem(title: "Always on top / Hep üstte", action: #selector(toggleTopmost(_:)), keyEquivalent: "")
+        top.target = self
+        top.state = defaults.bool(forKey: "topmost") ? .on : .off
+        menu.addItem(top)
+        menu.addItem(.separator())
         let quit = NSMenuItem(title: "Quit / Kapat", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         menu.addItem(quit)
         view.menu = menu
 
-        let saved = UserDefaults.standard.string(forKey: "pet")
+        let saved = defaults.string(forKey: "pet")
         view.setPet(pets.first { $0.name == saved } ?? pets[0])
         view.tick()
         window.orderFrontRegardless()
@@ -197,6 +233,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc func onTick() { view.tick() }
 
+    @objc func screensChanged() { keepOnScreen(window) }
+
+    @objc func toggleSound(_ sender: NSMenuItem) {
+        defaults.set(sender.state != .on, forKey: "sound")
+        sender.state = defaults.bool(forKey: "sound") ? .on : .off
+        playSound("celebrate")
+    }
+
+    @objc func toggleTopmost(_ sender: NSMenuItem) {
+        defaults.set(sender.state != .on, forKey: "topmost")
+        sender.state = defaults.bool(forKey: "topmost") ? .on : .off
+        window.level = defaults.bool(forKey: "topmost") ? .floating : .normal
+    }
+
     @objc func choosePet(_ sender: NSMenuItem) {
         guard let url = sender.representedObject as? URL else { return }
         view.setPet(Pet(name: sender.title, url: url))
@@ -205,6 +255,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
 }
 
+defaults.register(defaults: ["sound": true, "topmost": true])
 let app = NSApplication.shared
 let delegate = AppDelegate()
 app.delegate = delegate

@@ -20,7 +20,22 @@ Under the mascot a small bar shows the **context** used in the current Claude Co
 
 Right-click the mascot to choose a character, turn **Sound** on or off and turn **Always on top** on or off. Drag it to move it; it remembers the character and the position and comes back on screen if a display is disconnected. To use your own sounds, put `celebrate`, `waiting` or `failed` sound files in the `sounds` folder of the install folder (`.wav` on Windows; `.wav`, `.aiff`, `.mp3` or `.m4a` on macOS).
 
-## Windows
+## Install as a Claude Code plugin (recommended)
+
+In Claude Code, run:
+
+```
+/plugin marketplace add yusuft8/sora-chatgpt-pet
+/plugin install anime-mascot@sora-mascots
+```
+
+Restart Claude Code. The mascot opens by itself when a session starts; there is no exe to launch. The first start installs the characters (on macOS it also builds the app, which needs the Apple Command Line Tools and takes about a minute). The plugin updates with `/plugin update`.
+
+Then run `/anime-mascot:mascot usage-bar` once to turn on the usage bar; a plugin can't add a status line on its own. The same command changes the character, sound and always on top (`/anime-mascot:mascot character Roxy`). If you installed the mascot with the scripts below before, run `/anime-mascot:mascot cleanup` so events don't fire twice.
+
+## Install with a script
+
+### Windows
 
 1. Download and extract the repository ZIP.
 2. Run `claude-mascot\Install-Windows.cmd`.
@@ -28,7 +43,7 @@ Right-click the mascot to choose a character, turn **Sound** on or off and turn 
 
 The installer builds `ClaudeMascot.exe` with the C# compiler included in Windows and installs everything in `%LOCALAPPDATA%\ClaudeMascot`. Claude Code settings are kept and backed up. If the older Anime Mascot companion was installed, its Claude Code hooks are replaced so only one mascot reacts.
 
-## macOS
+### macOS
 
 1. Download and extract the repository ZIP.
 2. Double-click `claude-mascot/Install-Mac.command` (or run `bash claude-mascot/Install-Mac.command` in Terminal). If macOS blocks it, right-click it and choose **Open**.
@@ -46,6 +61,15 @@ The app is built on your Mac, so the Apple Command Line Tools are needed; the in
 - Sağ tıklayıp karakter seçebilir, **Ses** ve **Hep üstte** seçeneklerini açıp kapatabilirsin. Sürükleyerek taşıyabilirsin; karakteri ve yeri hatırlar, ekran çıkarılırsa geri gelir.
 - Altındaki **kullanım çubuğu** Claude Code konuşmasının bağlam doluluğunu (token) ve Pro/Max planlarında 5 saatlik ve haftalık limitin yüzdesini, ne zaman sıfırlanacağını gösterir. API anahtarıyla kullanıyorsan limit yerine oturum maliyetini gösterir. Veri Claude Code'un durum satırından gelir; claude.ai sohbetlerindeki kullanım dahil değildir. Önceden bir durum satırın varsa o da görünmeye devam eder. Sağ tık menüsündeki **Kullanım çubuğu** ile kapatabilirsin.
 - Kendi seslerin için kurulum klasöründeki `sounds` klasörüne `celebrate`, `waiting` veya `failed` adlı ses dosyaları koy.
+
+**Claude Code eklentisi olarak (önerilen):** Claude Code'da şunları çalıştır, sonra Claude Code'u yeniden başlat. Maskot her oturum açıldığında kendiliğinden açılır, exe gerekmez.
+
+```
+/plugin marketplace add yusuft8/sora-chatgpt-pet
+/plugin install anime-mascot@sora-mascots
+```
+
+Kullanım çubuğunu açmak için bir kez `/anime-mascot:mascot usage-bar` çalıştır. Karakter, ses ve hep üstte ayarları da aynı komutla değişir. Daha önce betikle kurduysan olaylar iki kez gelmesin diye `/anime-mascot:mascot cleanup` çalıştır.
 
 **Windows:** ZIP'i ayıkla, `claude-mascot\Install-Windows.cmd` dosyasını çalıştır, Claude Code'u yeniden başlat ve masaüstündeki **Claude Mascot** kısayolunu aç. Kurulum `ClaudeMascot.exe` dosyasını Windows'taki C# derleyicisiyle oluşturur.
 

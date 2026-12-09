@@ -26,32 +26,8 @@ python3 -I claude-mascot/mac/install.py "$PWD" --support "$support"
 
 echo
 echo "Building the mascot app..."
-build=$(mktemp -d)
-bundle="$build/Claude Mascot.app"
-mkdir -p "$bundle/Contents/MacOS"
-xcrun swiftc -O -o "$bundle/Contents/MacOS/ClaudeMascot" claude-mascot/mac/Mascot.swift
-cat > "$bundle/Contents/Info.plist" <<'PLIST'
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-    <key>CFBundleName</key><string>Claude Mascot</string>
-    <key>CFBundleIdentifier</key><string>io.github.yusuft8.claude-mascot</string>
-    <key>CFBundleExecutable</key><string>ClaudeMascot</string>
-    <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleShortVersionString</key><string>1.0</string>
-    <key>LSMinimumSystemVersion</key><string>11.0</string>
-    <key>LSUIElement</key><true/>
-</dict>
-</plist>
-PLIST
-codesign --force --sign - "$bundle" >/dev/null 2>&1 || true
-mkdir -p "$HOME/Applications"
+bash claude-mascot/mac/build-app.sh
 app="$HOME/Applications/Claude Mascot.app"
-pkill -x ClaudeMascot 2>/dev/null || true
-rm -rf "$app"
-mv "$bundle" "$app"
-rm -rf "$build"
 
 echo
 echo "Claude Mascot installed: $app"

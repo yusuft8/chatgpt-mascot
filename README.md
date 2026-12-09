@@ -30,7 +30,12 @@ This uses a separate desktop window and installs Claude Code hooks in your user 
 
 ## Claude Mascot (Claude Code, Windows and macOS)
 
-A separate desktop mascot made for Claude Code lives in [claude-mascot](claude-mascot/README.md). It plays a thinking animation while Claude works, plays sounds, stays on top and comes with a Windows `.exe` and a macOS app.
+A separate desktop mascot made for Claude Code lives in [claude-mascot](claude-mascot/README.md). It plays a thinking animation while Claude works, plays sounds, stays on top and shows a token and plan usage bar. Install it as a Claude Code plugin:
+
+```
+/plugin marketplace add yusuft8/sora-chatgpt-pet
+/plugin install anime-mascot@sora-mascots
+```
 
 ## OpenCode on Windows
 

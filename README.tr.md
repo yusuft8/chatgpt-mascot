@@ -30,7 +30,12 @@ Bu özellik ayrı bir masaüstü penceresi kullanır ve Claude Code kullanıcı 
 
 ## Claude Mascot (Claude Code, Windows ve macOS)
 
-Claude Code için yapılmış ayrı masaüstü maskotu [claude-mascot](claude-mascot/README.md) klasöründe. Claude çalışırken düşünme animasyonu oynatır, ses çalar, hep üstte kalır; Windows için `.exe` ve macOS uygulamasıyla gelir.
+Claude Code için yapılmış ayrı masaüstü maskotu [claude-mascot](claude-mascot/README.md) klasöründe. Claude çalışırken düşünme animasyonu oynatır, ses çalar, hep üstte kalır ve token/limit kullanım çubuğu gösterir. Claude Code eklentisi olarak kur:
+
+```
+/plugin marketplace add yusuft8/sora-chatgpt-pet
+/plugin install anime-mascot@sora-mascots
+```
 
 ## Windows'ta OpenCode
 

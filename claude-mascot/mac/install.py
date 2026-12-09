@@ -117,6 +117,8 @@ def main() -> None:
     parser.add_argument("repo", type=Path)
     parser.add_argument("--support", type=Path, default=DEFAULT_SUPPORT)
     parser.add_argument("--settings", type=Path, default=DEFAULT_SETTINGS)
+    # The Claude Code plugin brings its own hooks, so it installs without touching settings.json.
+    parser.add_argument("--no-settings", action="store_true")
     args = parser.parse_args()
 
     count = install_pets(args.repo, args.support / "pets")
@@ -128,8 +130,9 @@ def main() -> None:
     script.chmod(script.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
     status_script = args.support / "claude-status.py"
     shutil.copyfile(args.repo / "claude-mascot" / "mac" / "claude-status.py", status_script)
-    install_hooks(args.settings, script, status_script)
-    print(f"Claude Code hooks added to {args.settings}")
+    if not args.no_settings:
+        install_hooks(args.settings, script, status_script)
+        print(f"Claude Code hooks added to {args.settings}")
 
 
 if __name__ == "__main__":

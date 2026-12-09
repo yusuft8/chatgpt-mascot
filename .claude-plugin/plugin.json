@@ -1,0 +1,22 @@
+{
+  "name": "anime-mascot",
+  "displayName": "Claude Mascot",
+  "version": "1.0.0",
+  "description": "A desktop mascot that follows Claude Code: thinks while Claude works, waits when it needs permission, celebrates when it finishes, with sounds and a token and plan usage bar. Windows and macOS.",
+  "author": {
+    "name": "yusuft8",
+    "url": "https://github.com/yusuft8"
+  },
+  "repository": "https://github.com/yusuft8/sora-chatgpt-pet",
+  "keywords": [
+    "mascot",
+    "desktop",
+    "companion",
+    "usage",
+    "tokens"
+  ],
+  "hooks": "./claude-mascot/plugin/hooks.json",
+  "skills": [
+    "./claude-mascot/plugin/skills/"
+  ]
+}

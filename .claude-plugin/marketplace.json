@@ -1,0 +1,17 @@
+{
+  "name": "sora-mascots",
+  "owner": {
+    "name": "yusuft8",
+    "url": "https://github.com/yusuft8"
+  },
+  "metadata": {
+    "description": "Anime desktop mascots for Claude Code"
+  },
+  "plugins": [
+    {
+      "name": "anime-mascot",
+      "source": "./",
+      "description": "Claude Mascot: a desktop mascot with sounds and a usage bar that follows Claude Code (Windows and macOS)."
+    }
+  ]
+}

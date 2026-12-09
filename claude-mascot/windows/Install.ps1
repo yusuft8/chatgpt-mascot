@@ -2,7 +2,9 @@
 param(
     [string]$SettingsPath = (Join-Path $env:USERPROFILE '.claude/settings.json'),
     [string]$InstallPath = (Join-Path $env:LOCALAPPDATA 'ClaudeMascot'),
-    [switch]$NoShortcuts
+    [switch]$NoShortcuts,
+    # The Claude Code plugin brings its own hooks, so it installs without touching settings.json.
+    [switch]$NoSettings
 )
 $ErrorActionPreference = 'Stop'
 
@@ -101,74 +103,76 @@ try {
         Write-Host 'Added Claude Mascot to the Start menu and the desktop.'
     }
 
-    $settingsDir = Split-Path $SettingsPath -Parent
-    [IO.Directory]::CreateDirectory($settingsDir) | Out-Null
-    if (Test-Path -LiteralPath $SettingsPath) {
-        $settings = Get-Content -LiteralPath $SettingsPath -Raw | ConvertFrom-Json
-        if ($null -eq $settings -or $settings -isnot [PSCustomObject]) { throw 'Claude settings must be a JSON object.' }
-        Copy-Item -LiteralPath $SettingsPath -Destination ($SettingsPath + '.claude-mascot-backup-' + [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-ffff'))
-    } else { $settings = [PSCustomObject]@{} }
-    if (-not $settings.PSObject.Properties['hooks']) { $settings | Add-Member -NotePropertyName hooks -NotePropertyValue ([PSCustomObject]@{}) }
-    if ($settings.hooks -isnot [PSCustomObject]) { throw 'Claude hooks must be a JSON object.' }
-    $scriptPath = (Join-Path $InstallPath 'Claude-Event.ps1').Replace('\', '/')
-    $quotedPath = "'" + $scriptPath.Replace("'", "'\''") + "'"
-    # The older Anime Mascot companion reacted to the same events; its hooks are replaced so only one mascot reacts.
-    $legacyPath = (Join-Path $env:LOCALAPPDATA 'AnimeMascot\Claude-Event.ps1').Replace('\', '/')
-    # Each Claude Code event is mapped to a mascot animation. Async hooks never slow Claude down.
-    $mappings = @(
-        @{ Event = 'UserPromptSubmit'; State = 'working' },
-        @{ Event = 'PostToolUse'; State = 'working' },
-        @{ Event = 'Notification'; Matcher = 'permission_prompt'; State = 'waiting' },
-        @{ Event = 'Notification'; Matcher = 'idle_prompt'; State = 'idle' },
-        @{ Event = 'Stop'; State = 'celebrate' },
-        @{ Event = 'StopFailure'; State = 'failed' }
-    )
-    foreach ($eventName in @('UserPromptSubmit', 'PostToolUse', 'Notification', 'Stop', 'StopFailure')) {
-        $property = $settings.hooks.PSObject.Properties[$eventName]
-        $existing = if ($property) { @($property.Value) } else { @() }
-        $preserved = @()
-        foreach ($group in $existing) {
-            $ours = @($group.hooks | Where-Object {
-                $_.command -and ($_.command.IndexOf($scriptPath, [StringComparison]::OrdinalIgnoreCase) -ge 0 -or
-                    $_.command.IndexOf($legacyPath, [StringComparison]::OrdinalIgnoreCase) -ge 0)
-            })
-            if ($ours.Count -eq 0) { $preserved += $group; continue }
-            $group.hooks = @($group.hooks | Where-Object { $_ -notin $ours })
-            if ($group.hooks.Count -gt 0) { $preserved += $group }
+    if (-not $NoSettings) {
+        $settingsDir = Split-Path $SettingsPath -Parent
+        [IO.Directory]::CreateDirectory($settingsDir) | Out-Null
+        if (Test-Path -LiteralPath $SettingsPath) {
+            $settings = Get-Content -LiteralPath $SettingsPath -Raw | ConvertFrom-Json
+            if ($null -eq $settings -or $settings -isnot [PSCustomObject]) { throw 'Claude settings must be a JSON object.' }
+            Copy-Item -LiteralPath $SettingsPath -Destination ($SettingsPath + '.claude-mascot-backup-' + [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-ffff'))
+        } else { $settings = [PSCustomObject]@{} }
+        if (-not $settings.PSObject.Properties['hooks']) { $settings | Add-Member -NotePropertyName hooks -NotePropertyValue ([PSCustomObject]@{}) }
+        if ($settings.hooks -isnot [PSCustomObject]) { throw 'Claude hooks must be a JSON object.' }
+        $scriptPath = (Join-Path $InstallPath 'Claude-Event.ps1').Replace('\', '/')
+        $quotedPath = "'" + $scriptPath.Replace("'", "'\''") + "'"
+        # The older Anime Mascot companion reacted to the same events; its hooks are replaced so only one mascot reacts.
+        $legacyPath = (Join-Path $env:LOCALAPPDATA 'AnimeMascot\Claude-Event.ps1').Replace('\', '/')
+        # Each Claude Code event is mapped to a mascot animation. Async hooks never slow Claude down.
+        $mappings = @(
+            @{ Event = 'UserPromptSubmit'; State = 'working' },
+            @{ Event = 'PostToolUse'; State = 'working' },
+            @{ Event = 'Notification'; Matcher = 'permission_prompt'; State = 'waiting' },
+            @{ Event = 'Notification'; Matcher = 'idle_prompt'; State = 'idle' },
+            @{ Event = 'Stop'; State = 'celebrate' },
+            @{ Event = 'StopFailure'; State = 'failed' }
+        )
+        foreach ($eventName in @('UserPromptSubmit', 'PostToolUse', 'Notification', 'Stop', 'StopFailure')) {
+            $property = $settings.hooks.PSObject.Properties[$eventName]
+            $existing = if ($property) { @($property.Value) } else { @() }
+            $preserved = @()
+            foreach ($group in $existing) {
+                $ours = @($group.hooks | Where-Object {
+                    $_.command -and ($_.command.IndexOf($scriptPath, [StringComparison]::OrdinalIgnoreCase) -ge 0 -or
+                        $_.command.IndexOf($legacyPath, [StringComparison]::OrdinalIgnoreCase) -ge 0)
+                })
+                if ($ours.Count -eq 0) { $preserved += $group; continue }
+                $group.hooks = @($group.hooks | Where-Object { $_ -notin $ours })
+                if ($group.hooks.Count -gt 0) { $preserved += $group }
+            }
+            foreach ($mapping in @($mappings | Where-Object { $_.Event -eq $eventName })) {
+                $command = "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $quotedPath -State $($mapping.State)"
+                $hook = [PSCustomObject]@{ type = 'command'; command = $command; timeout = 5; async = $true }
+                $group = [PSCustomObject]@{ hooks = @($hook) }
+                if ($mapping.Matcher) { $group = [PSCustomObject]@{ matcher = $mapping.Matcher; hooks = @($hook) } }
+                $preserved += $group
+            }
+            if ($property) { $property.Value = @($preserved) }
+            elseif ($preserved.Count -gt 0) { $settings.hooks | Add-Member -NotePropertyName $eventName -NotePropertyValue @($preserved) }
         }
-        foreach ($mapping in @($mappings | Where-Object { $_.Event -eq $eventName })) {
-            $command = "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $quotedPath -State $($mapping.State)"
-            $hook = [PSCustomObject]@{ type = 'command'; command = $command; timeout = 5; async = $true }
-            $group = [PSCustomObject]@{ hooks = @($hook) }
-            if ($mapping.Matcher) { $group = [PSCustomObject]@{ matcher = $mapping.Matcher; hooks = @($hook) } }
-            $preserved += $group
+        # The status line feeds the usage bar under the mascot. A status line the user already had keeps showing.
+        $statusScript = (Join-Path $InstallPath 'Claude-Status.ps1').Replace('\', '/')
+        $statusCommand = "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File '" + $statusScript.Replace("'", "'\''") + "'"
+        $statusLine = $settings.PSObject.Properties['statusLine']
+        if ($statusLine -and $statusLine.Value -is [PSCustomObject]) {
+            $previous = [string]$statusLine.Value.command
+            if ($previous -and $previous.IndexOf($statusScript, [StringComparison]::OrdinalIgnoreCase) -lt 0) {
+                [IO.File]::WriteAllText((Join-Path $InstallPath 'statusline-previous.txt'), $previous, (New-Object Text.UTF8Encoding($false)))
+                Write-Host 'Your existing Claude Code status line is kept and still shown.'
+            }
+            $statusLine.Value | Add-Member -NotePropertyName type -NotePropertyValue 'command' -Force
+            $statusLine.Value | Add-Member -NotePropertyName command -NotePropertyValue $statusCommand -Force
+        } else {
+            $settings | Add-Member -NotePropertyName statusLine -NotePropertyValue ([PSCustomObject]@{ type = 'command'; command = $statusCommand; padding = 0 }) -Force
         }
-        if ($property) { $property.Value = @($preserved) }
-        elseif ($preserved.Count -gt 0) { $settings.hooks | Add-Member -NotePropertyName $eventName -NotePropertyValue @($preserved) }
-    }
-    # The status line feeds the usage bar under the mascot. A status line the user already had keeps showing.
-    $statusScript = (Join-Path $InstallPath 'Claude-Status.ps1').Replace('\', '/')
-    $statusCommand = "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File '" + $statusScript.Replace("'", "'\''") + "'"
-    $statusLine = $settings.PSObject.Properties['statusLine']
-    if ($statusLine -and $statusLine.Value -is [PSCustomObject]) {
-        $previous = [string]$statusLine.Value.command
-        if ($previous -and $previous.IndexOf($statusScript, [StringComparison]::OrdinalIgnoreCase) -lt 0) {
-            [IO.File]::WriteAllText((Join-Path $InstallPath 'statusline-previous.txt'), $previous, (New-Object Text.UTF8Encoding($false)))
-            Write-Host 'Your existing Claude Code status line is kept and still shown.'
+        $temp = $SettingsPath + '.' + [Guid]::NewGuid().ToString('N') + '.tmp'
+        [IO.File]::WriteAllText($temp, ($settings | ConvertTo-Json -Depth 100), (New-Object Text.UTF8Encoding($false)))
+        if (Test-Path -LiteralPath $SettingsPath) {
+            $replaceBackup = $SettingsPath + '.claude-mascot-replaced-' + [Guid]::NewGuid().ToString('N')
+            [IO.File]::Replace($temp, $SettingsPath, $replaceBackup)
+            Remove-Item -LiteralPath $replaceBackup -Force -ErrorAction SilentlyContinue
         }
-        $statusLine.Value | Add-Member -NotePropertyName type -NotePropertyValue 'command' -Force
-        $statusLine.Value | Add-Member -NotePropertyName command -NotePropertyValue $statusCommand -Force
-    } else {
-        $settings | Add-Member -NotePropertyName statusLine -NotePropertyValue ([PSCustomObject]@{ type = 'command'; command = $statusCommand; padding = 0 }) -Force
+        else { [IO.File]::Move($temp, $SettingsPath) }
     }
-    $temp = $SettingsPath + '.' + [Guid]::NewGuid().ToString('N') + '.tmp'
-    [IO.File]::WriteAllText($temp, ($settings | ConvertTo-Json -Depth 100), (New-Object Text.UTF8Encoding($false)))
-    if (Test-Path -LiteralPath $SettingsPath) {
-        $replaceBackup = $SettingsPath + '.claude-mascot-replaced-' + [Guid]::NewGuid().ToString('N')
-        [IO.File]::Replace($temp, $SettingsPath, $replaceBackup)
-        Remove-Item -LiteralPath $replaceBackup -Force -ErrorAction SilentlyContinue
-    }
-    else { [IO.File]::Move($temp, $SettingsPath) }
     Write-Host ''
     Write-Host 'Claude Mascot installed. Restart Claude Code, then open Claude Mascot from the desktop or Start menu.'
     Write-Host 'Claude Mascot kuruldu. Claude Code''u yeniden baslat, sonra masaustundeki Claude Mascot''u ac.'

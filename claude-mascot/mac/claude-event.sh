@@ -1,6 +1,7 @@
 #!/bin/sh
 # Claude Code hook: tells the Claude Mascot window which animation to play.
 # Hooks must never block Claude if the companion is unavailable, so every failure exits 0.
+[ "$(uname)" = "Darwin" ] || [ -n "${CLAUDE_MASCOT_HOME:-}" ] || exit 0
 case "$1" in
     idle|working|waiting|celebrate|failed) state="$1" ;;
     *) exit 0 ;;

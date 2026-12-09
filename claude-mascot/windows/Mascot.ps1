@@ -1,6 +1,6 @@
 ﻿# Claude Mascot for Windows: a floating mascot that follows what Claude Code is doing.
 param(
-    [string]$PetsRoot = (Join-Path $env:LOCALAPPDATA 'ClaudeMascot\pets'),
+    [string]$PetsRoot = $(if (Test-Path -LiteralPath (Join-Path $PSScriptRoot 'pets')) { Join-Path $PSScriptRoot 'pets' } else { Join-Path $env:LOCALAPPDATA 'ClaudeMascot\pets' }),
     [string]$EventRoot = (Join-Path $env:LOCALAPPDATA 'ClaudeMascot'),
     [switch]$SelfTest
 )

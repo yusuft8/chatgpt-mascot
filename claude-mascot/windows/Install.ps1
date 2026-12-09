@@ -166,6 +166,7 @@ try {
     if (Test-Path -LiteralPath $SettingsPath) {
         $replaceBackup = $SettingsPath + '.claude-mascot-replaced-' + [Guid]::NewGuid().ToString('N')
         [IO.File]::Replace($temp, $SettingsPath, $replaceBackup)
+        Remove-Item -LiteralPath $replaceBackup -Force -ErrorAction SilentlyContinue
     }
     else { [IO.File]::Move($temp, $SettingsPath) }
     Write-Host ''

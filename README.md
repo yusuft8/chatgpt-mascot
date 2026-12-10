@@ -38,6 +38,10 @@ The installer adds a local plugin for OpenCode 2 and uses the same desktop masco
 
 Each mascot contains 73 frames in a transparent 1536 × 2288 PNG. The pack includes the sprite sheets in `assets/pets` and carrying previews in `assets/carry/gif`. The app selects the movement to play while dragging.
 
+## Mascot picker page
+
+`docs/picker` holds a browser page that previews every mascot: pick a character, play each animation row, drag it to see the carry animation and click it to celebrate. On GitHub Pages it opens at https://yusuft8.github.io/sora-chatgpt-pet/picker/ . The `.webp` files there are compressed copies of `assets/pets`.
+
 ## About the project
 
 An independent fan project with original and anime-inspired mascots. Character names and designs belong to their respective rights holders. Sora is an original companion.
